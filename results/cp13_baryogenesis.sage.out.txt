@@ -12,7 +12,7 @@ cp13_baryogenesis.sage  (classic problem 13)
   [PASS] vector-like partner levels (L and R doublets) leave the anomaly at the zero modes' value
   B/(B - L) = 28/79
   [PASS] sphaleron equilibrium: B = 28/79 (B - L) (Harvey-Turner, recomputed)
-  [PASS] so B - L = 0 forces B = 0: sphalerons erase any B + L excess
+  [PASS] so B - L = 0 forces B = 0 to first order in mu/T: sphalerons erase any B + L excess
 
 [B3] Electroweak baryogenesis fails in DT, as in the SM
   one-loop phi_c/T_c = 4 E v^2/m_H^2 = 0.148 (needs >~ 1); perturbative endpoint m_H = 48 GeV

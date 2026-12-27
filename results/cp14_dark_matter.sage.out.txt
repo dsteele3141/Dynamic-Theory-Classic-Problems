@@ -30,7 +30,7 @@ cp14_dark_matter.sage  (classic problem 14)
   Z exchange (Dirac doublet, vector coupling): sigma_n = 2.31e-39 cm^2; LZ at 2.9 TeV 8.7e-47; ratio 2.7e+07
   [PASS] direct detection excludes nu' by > 1e7
   [PASS] so nu' at 2.9 TeV can be at most 4e-08 of the dark matter (the limit grows with mass), whatever the production (thermal or not)
-  charged partners lie below m by 53 MeV (mu) and 888 MeV (tau) at tree level; electroweak loops raise them
+  charged partners lie below m by 53 MeV (mu) and 888 MeV (tau) at tree level; electroweak loops not computed
   [PASS] so partner parity alone does not make nu' stable: the lighter tau partner is below it by d/2 at tree level
   inelastic escape (Tucker-Smith-Weiner): needs a Majorana splitting delta > 410 keV (xenon)
   [PASS] the inelastic threshold is ~400 keV

@@ -32,8 +32,8 @@
 #        departure acts along u (cp4), so its centripetal part is exactly 0 against the 3.4e-11
 #        m/s^2 a galaxy needs at 30 kpc; Lambda adds 3e-15 m/s^2 outward. c H0/2 pi ~ a0 (Milgrom)
 #        is a coincidence DT cannot use.
-#   [D4] Without Q20 the neutral partner nu' (Dirac doublet, m_1 > 2.9 TeV) is stable only if no charged
-#        partner is lighter (the Yukawa lowers one by d/2: 53 MeV for mu, 888 MeV for tau; premise). If stable,
+#   [D4] Without Q20 the neutral partner nu' (Dirac doublet, m_1 > 2.9 TeV) is stable if no charged
+#        partner is lighter (the Yukawa lowers one by ~d/2: 53 MeV for mu, 888 MeV for tau; premise). If stable,
 #        it is excluded as the dark matter at 2.9 TeV: thermal relic overcloses (x7); Z exchange exceeds LZ by 2.6e7, so
 #        it can be at most 4e-8 of the dark matter. The inelastic escape needs a splitting
 #        > 400 keV; DT's only Delta L = 2 term, psi^T C gamma5 psi, keeps every partner level
@@ -147,7 +147,7 @@ ok("so nu' at 2.9 TeV can be at most %.0e of the dark matter (the limit grows wi
    LZ / sig < 5e-8)
 def light_charged(d_, m_=2900.0):                                 # m - (lighter singular value of [[m, d], [0, m]]), MeV
     return 1e3 * (m_ - (math.sqrt(m_ ** 2 + d_ ** 2 / 4) - d_ / 2))
-print("  charged partners lie below m by %.0f MeV (mu) and %.0f MeV (tau) at tree level; electroweak loops raise them"
+print("  charged partners lie below m by %.0f MeV (mu) and %.0f MeV (tau) at tree level; electroweak loops not computed"
       % (light_charged(0.10566), light_charged(1.77686)))
 ok("so partner parity alone does not make nu' stable: the lighter tau partner is below it by d/2 at tree level",
    abs(light_charged(1.77686) - 888) < 1 and abs(light_charged(0.10566) - 52.8) < 0.1)

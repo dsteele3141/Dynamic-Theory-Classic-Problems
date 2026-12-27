@@ -28,7 +28,7 @@
 #        Dirac's non-runaway solution pre-accelerates before a pulse arrives.
 #   [R3] Selection: under the state premise, m a = q F u + tau0 G(x, u) + O(tau0^2)
 #        satisfies ALD to O(tau0^2) for EVERY trajectory iff G = G_LL (unique), and G_LL is
-#        the textbook LL force; it keeps u.u = 1, vanishes with the field (no runaway),
+#        the textbook LL force; it keeps u.u = 1, vanishes with field and gradient,
 #        and acts only where the field acts (no pre-acceleration). To all orders the
 #        non-runaway (critical-manifold) solution is sum tau0^n f^(n)/m; LL = first two terms.
 #   [R4] LL recovers Larmor exactly in synchrotron motion (uniform B).
@@ -152,7 +152,7 @@ ok("u.G_LL = 0 on the mass shell u.u = 1 (LL keeps the rest mass)",
 Fu0 = eta * matrix(SR, 4, 4) * uu
 a00 = (q / m) * Fu0
 G_LL0 = m * (along(a00, a00) + dot(a00, a00) * uu)
-ok("LL force vanishes when F = 0 (no runaway: free motion is inertial)",
+ok("LL force vanishes where F and its derivatives do (no runaway: free motion is inertial)",
    all(zero(e) for e in G_LL0))
 
 c0, c1, c2, c3 = var('c0 c1 c2 c3', domain='real')

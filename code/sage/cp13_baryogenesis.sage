@@ -26,7 +26,7 @@
 #        departure from equilibrium.
 #   [B2] B violation in DT = the SM's: Delta B = Delta L = 3 per sphaleron, B-L anomaly-free;
 #        vector-like partners add nothing to the anomaly. Sphaleron equilibrium (chemical potentials,
-#        solved) gives B = 28/79 (B-L); B-L = 0 forces B = 0.
+#        solved) gives B = 28/79 (B-L); B-L = 0 forces B = 0 to first order in mu/T.
 #   [B3] Electroweak baryogenesis fails in DT as in the SM: m_H = 125 > 72 GeV (crossover; the
 #        one-loop phi_c/T_c = 0.15 << 1), the CKM CP measure is ~1e-19, and partners (absent
 #        under Q20; e^-18 Boltzmann suppressed otherwise) cannot change it.
@@ -96,7 +96,7 @@ sol = solve(eqs, [mu_, md, me, ml, mh], solution_dict=True)[0]
 ratio = (Bc.subs(sol) / (Bc - Lc).subs(sol)).simplify_full()
 print("  B/(B - L) = %s" % ratio)
 ok("sphaleron equilibrium: B = 28/79 (B - L) (Harvey-Turner, recomputed)", ratio == QQ(28) / 79)
-ok("so B - L = 0 forces B = 0: sphalerons erase any B + L excess", bool(((Bc - Lc).subs(sol)).subs(mq=0) == 0 and Bc.subs(sol).subs(mq=0) == 0))
+ok("so B - L = 0 forces B = 0 to first order in mu/T: sphalerons erase any B + L excess", bool(((Bc - Lc).subs(sol)).subs(mq=0) == 0 and Bc.subs(sol).subs(mq=0) == 0))
 
 # ---------------------------------------------------------------------------
 print("\n[B3] Electroweak baryogenesis fails in DT, as in the SM")

@@ -26,8 +26,8 @@ code/sage/cp10_cosmological_constant.sage      30  passed    d0c621df5a1c7d295ee
 code/sage/cp11_strong_cp.sage                  19  passed    371d90a5ca8f8edcf8ad6ed6572df3453725ebb9cdc4c334a5e357c36ddaf4fb
 code/sage/cp12_curved_axis.sage                10  passed    37d980e2a6679f42945b01fdec942696f3a7e774e47945d1240f197cb59a0277
 code/sage/cp12_hierarchy.sage                  17  passed    50e45c3f734526f16b0281140550a151353e7d503d8c6e14de8a8b247e388cda
-code/sage/cp13_baryogenesis.sage               20  passed    c600a4c36e8c92a0083469f0df376cd15ebf3b499793447b93bd21955f1a9d83
-code/sage/cp14_dark_matter.sage                25  passed    7087f39b2dbbd3e9b0aa1dfc0f11a98f2fec70168d72ca894ea5ac21edfed73e
+code/sage/cp13_baryogenesis.sage               20  passed    04f5a42c583d94ebb0ed094508abe36b5b4f4e5ee1ed4f00fe66ceadf5bbc203
+code/sage/cp14_dark_matter.sage                25  passed    b108b11d13e06f806cfde9b968f30d9cf8e93dff80472b79f937b987bdfe6222
 code/sage/cp16_weyl_curvature.sage             17  passed    04e2b1ca6a750850117b83482ac36cafb9a385469652a81b981ab528ed528144
 code/sage/cp17_heat_conduction.sage            25  passed    d0a417b790301342db0dee51dfb6da7e801164d25b2b9aa872c55b509f9e90e9
 code/sage/cp1_rel_temperature.sage             17  passed    5c08c5a07cc72de9ece76becbbe5677d4d76ae543099052c073b0d9ffde0ca0b
@@ -39,10 +39,10 @@ code/sage/cp30_schrodinger_cat.sage             6  passed    53b622973b6b31223fa
 code/sage/cp31_quantum_zeno.sage               10  passed    c8628e16b4a68f647e429cf44fa76f83416082c1bb05fd28e014fb7aa88c02aa
 code/sage/cp3_arrow_of_time.sage               22  passed    d0422b79a30da0bb99907585f37d5cbcfc633c4a313c5c5701e5eb0392d1abcb
 code/sage/cp4_equivalence_principle.sage       11  passed    950e495c1fe79dbd495d73c42bf1ee214b9b567df97ecfeed6c37b0b197e92f7
-code/sage/cp5_radiation_reaction.sage          26  passed    0f32e47c784a2879a5627aa432fb3906e8317a228654ebedd141aedcfca2e21f
+code/sage/cp5_radiation_reaction.sage          26  passed    375db2a717e31c34eb6a211d5bb49638c390ca043c8a34b228d4acad15cd1b95
 code/sage/cp6_landauer_demon.sage              18  passed    af207295ba276785bd01ca89949187657a3d68781bd9763232e381e7b6b6b5d9
 code/sage/cp7_gibbs_paradox.sage               20  passed    713e0abbda9b73a37e542280893e95d63043b33e05dc01dfeb28f747d3051608
 code/sage/cp8_neutrino_mass.sage               21  passed    fa925ad8d6827afe093019cd150ea821df8965b210369aede86963e3c76c3d87
 code/sage/cp8b_majorana_edge.sage              20  passed    26cee4b67f3a31e246316d819904a7189dea58de161da51e20550dc96fc5348d
-code/sage/cp9_problem_of_time.sage             23  passed    a4afd88c4673634cbd18ad208295e86861f565b0a7ee40ed4d0207f114ef1264
+code/sage/cp9_problem_of_time.sage             23  passed    046587f384d154d702ae2917b53ea23cc5e29952c4ca2b75d3eac78f8f2be153
 code/sage/cp_curved_axis.sage                  19  passed    a9e9825bf089fbaa1ac5cbbd3b79f8c3535696f1314d7dd3fc727bafddd51c2e

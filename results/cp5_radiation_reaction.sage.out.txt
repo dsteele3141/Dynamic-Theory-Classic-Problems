@@ -21,7 +21,7 @@ cp5_radiation_reaction.sage  (classic problem 5)
   [PASS] ALD residual is O(tau0) with coefficient G - m(adot0 + (a0.a0) u): G is forced
   [PASS] G_LL = q (d_a F^{mn}) u^a u_n + (q^2/m) F^{mn} F_{nl} u^l + (q^2/m)(F u)^2 u^m (textbook LL)
   [PASS] u.G_LL = 0 on the mass shell u.u = 1 (LL keeps the rest mass)
-  [PASS] LL force vanishes when F = 0 (no runaway: free motion is inertial)
+  [PASS] LL force vanishes where F and its derivatives do (no runaway: free motion is inertial)
   [PASS] critical manifold: non-runaway ALD solution = sum_n tau0^n f^(n)/m (cubic f, exact)
   [PASS] LL = the n <= 1 terms; the remainder is O(tau0^2)
   [PASS] pulse, 0 < s < T: Dirac's solution solves ALD w - tau0 w' = f/m

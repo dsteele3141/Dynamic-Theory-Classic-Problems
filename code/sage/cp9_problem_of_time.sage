@@ -24,7 +24,7 @@
 #        has no time derivative. DT has the frozen formalism too.
 #   [P2] A thermodynamic clock unfreezes it: with a Schutz fluid (energy p_T / a^(3w)) the
 #        constraint is linear in p_T, so it becomes a Schrodinger equation in the fluid time T;
-#        T' = N a^(-3w) (dust: cosmic time; radiation: conformal time); classical a ~ eta
+#        dT/dt = N a^(-3w) (dust: cosmic time; radiation: conformal time); classical a ~ eta
 #        (radiation), a ~ t^(2/3) (dust); closed radiation universe: H_a = oscillator, ground
 #        level 3/2 with Psi(0) = 0.
 #   [P3] Thermal time: for a Gibbs state the modular flow rho^(is) A rho^(-is) is Heisenberg
