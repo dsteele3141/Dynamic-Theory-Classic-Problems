@@ -1,0 +1,32 @@
+======================================================================
+cp12_curved_axis.sage  (classic problems 12 and 15 on a curved axis)
+======================================================================
+
+[H6] Spectrum of gravity at the edge
+  K2/(z K1) = 2/z^2 + continuum: largest deviation over z = p l = 0.1..10: 7.5e-07
+  [PASS] edge propagator = massless graviton (1/Mbar^2 p^2) + continuum with weight w(m l) (Ismail's integral)
+  [PASS] w > 0 at every sampled mass (no ghost), rising from 0 at m = 0 (no gap, no isolated heavy particle)
+  [PASS] w -> 1/pi for m l >> 1: five-dimensional flat-space behaviour
+  the only scale in the spectrum: 1/l = 1.4e-02 eV (l = 14 um); M_5 = 5.51e+08 GeV
+
+[H7] One-loop gravity
+  [PASS] T_ab of a constant Higgs field is eta_ab m^2 h^2/2: zero when m = 0, so the shift is proportional to m_H^2
+  [PASS] Int w t^2 dt = T^3/(3 pi) for T >> 1 (checked at T = 100)
+  power counting: delta m_H^2/m_H^2 ~ Int w m^2/(16 pi^2 Mbar^2) up to M_5 = 2/(48 pi^3) = 1.3e-03
+  [PASS] this is ~1e-3 for every l, since M_5^3 l = 2 Mbar^2
+
+[H8] What would matter (estimates, l = 14 um)
+  a state at M_5 with a top-like coupling to the Higgs: 7.2e+11 m_H^2 (Planck scale: 1.4e31)
+  mixed top-gravity term, two loops, continuum cut off at M_5: 9.7e+07 m_H^2
+  that term equals m_H^2 for a cut-off of 1.4e+07 GeV
+  [PASS] a new state at M_5 coupled to the Higgs would need 1 part in 1e11-1e12, against 1e31 at the Planck mass
+  [PASS] the mixed term is a pure power of the cut-off (no threshold), of size > 1 at M_5: the premise [H9] is needed
+
+[I7] The action on a curved axis, for any four-dimensional metric of the class tested
+  [PASS] the test metric is curved: R4 != 0
+  [PASS] e^{4A} R5 = e^{2A} R4 + e^{4A}(8 A'' + 20 A'^2) up to the sign convention: the rest contains no four-dimensional curvature
+
+[H9] The result of cp12 stands: no isolated Planck-mass particle in the spectra examined. Premise: the completion
+     of five-dimensional gravity at M_5 adds no large net correction to m_H^2, mixed top-gravity effects included.
+
+ALL cp12_curved_axis CHECKS PASS

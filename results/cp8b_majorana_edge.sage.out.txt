@@ -1,0 +1,48 @@
+======================================================================
+cp8b_majorana_edge.sage  (classic problem 8b)
+======================================================================
+  [PASS] Clifford algebra {G^M, G^N} = 2 eta^MN, signature (+,-,-,-,-)
+
+[M1] Reality condition (Majorana spinor): U G^M* U^-1 = -G^M
+  solutions: 5D 0, 4D 1
+  [PASS] 5D: no U for all five G^M (no Majorana spinors in 5D); 4D: exactly one
+  [PASS] the 4D one is U = i gamma^2 (and it maps G4 to +G4, breaking the 5D condition)
+
+[M2] Lorentz-invariant bilinears psi^T C psi: C Sigma + Sigma^T C = 0
+  invariant bilinears: 5D 1, 4D 2
+  [PASS] 5D: exactly one invariant C5; 4D: two (C and C gamma5)
+  [PASS] C5 is antisymmetric, so psi^T C5 psi does NOT vanish for an anticommuting psi
+  [PASS] 4D invariants are C4 = i g2 g0 and C4 g5; C4 alone is not 5D-invariant
+  [PASS] C5 is proportional to C4 gamma5 (the 5D Majorana-type mass is the 'gamma5' 4D bilinear)
+
+[M3] Reduction to the edge zero mode (right-handed at x4 = 0)
+  RR block nonzero: True, LL block nonzero: True, LR block zero: True
+  [PASS] C5 has RR and LL blocks and no LR block: it is a pure Majorana (not Dirac) pairing
+  [PASS] on the right-handed zero mode it is the 4D Majorana mass N_R^T C N_R (RR block antisymmetric, nonzero)
+  the LL piece multiplies the left-handed component, which has no zero mode (edge condition)
+
+[M4] Gauge invariance: psi^T C psi carries twice each charge
+  blocks admitting psi^T C psi: ['nuc']
+  [PASS] only the gauge-singlet nu_R block admits a Majorana mass
+  [PASS] the term carries B - L = 2: M_R is the one term that breaks cp8's exact B - L
+
+[M5] Compatibility with the no-flux edge condition J^4(0) = 0
+  [PASS] alpha^4 is Hermitian (J^4 = psi^dag alpha^4 psi is real)
+  [PASS] charge conjugation flips chirality: U g5* U^-1 = -g5 (right-handed edge -> left-handed edge)
+  [PASS] J^4(psi^c) = -psi^dag (U^dag a4 U)^T psi with (U^dag a4 U)^T = -a4: so J^4(psi^c) = J^4(psi)
+  [PASS] right-handed and left-handed subspaces are maximal isotropic for alpha^4 (self-adjoint BCs)
+  [PASS] Nambu pair (psi right-handed, psi^c left-handed at x4 = 0) is maximal isotropic: self-adjoint
+  [PASS] Dirac and Majorana mass terms are Hermitian matrices (bounded: by Kato-Rellich the self-adjoint domain, hence the edge condition, is unchanged)
+  so M_R leaves J^4(0) = 0 at the edge intact and breaks B - L; u4 = 0 along the axis is a separate input
+
+[M6] The 4D mass of the zero mode
+  [PASS] profile normalised: int_0^oo f^2 = 1
+  [PASS] bulk M gives M_4D = M int f^2 = M
+  [PASS] edge term Mb delta(x4) gives M_4D = Mb f(0)^2 = 2 mu Mb
+
+CONSEQUENCE
+  DT's edge neither forbids nor requires M_R. Dirac (M_R = 0, B - L exact) and Majorana
+  (M_R != 0) completions are both consistent with the chiral edge and with u4 = 0, so
+  neutrinoless double beta decay remains the test (cp8 [N5]): IO m_bb >= 18.7 meV at best-fit angles if Majorana.
+
+All checks passed.

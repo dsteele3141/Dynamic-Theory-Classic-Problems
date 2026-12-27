@@ -1,0 +1,61 @@
+======================================================================
+cp10_cosmological_constant.sage  (classic problem 10)
+======================================================================
+
+[V1] The size of the problem
+  M_Pl = 1.22089e+19 GeV, Mbar = 2.43532e+18 GeV, H0 = 1.4369e-42 GeV
+  rho_crit = 3.6734e-47 GeV^4, rho_Lambda = 2.5152e-47 GeV^4 = (2.239 meV)^4
+  [PASS] rho_Lambda = (2.24 meV)^4 (Planck 2018: H0 = 67.36, Omega_Lambda = 0.6847)
+  ratios to rho_Lambda: Mbar^4 1.40e+120, EW 4.73e+54, top loop 6.72e+53, DT partner (2.9 TeV) 1.78e+58
+  [PASS] Mbar^4/rho_Lambda = 1.4e120
+  [PASS] electroweak vacuum m_H^2 v^2/8 = 4.7e54 rho_Lambda
+  [PASS] top-quark loop 12 m_t^4/64pi^2 = 6.7e53 rho_Lambda
+  [PASS] one DT partner (Dirac, 2.9 TeV), 4 m^4/64pi^2 = 1.8e58 rho_Lambda
+
+[V2] Weyl's weight selects a vacuum of arbitrary curvature
+  dS_4: R = -12*H^2
+  [PASS] dS_4 is an Einstein space: R_ab = (R/n) g_ab, |R| = n(n-1) H^2
+  f = alpha R^p on dS_4: E_ab = 0 for all H iff [
+p == 2
+]
+  [PASS] dS of ANY curvature solves alpha R^p in 4D iff p = n/2 = 2
+  [PASS] 4D: R -> R/W^2, so sqrt|g| R^p has weight n - 2p: invariant iff p = n/2 (the same p)
+  dS_5: R = -20*H^2
+  [PASS] dS_5 is an Einstein space: R_ab = (R/n) g_ab, |R| = n(n-1) H^2
+  f = alpha R^p on dS_5: E_ab = 0 for all H iff [
+p == (5/2)
+]
+  [PASS] dS of ANY curvature solves alpha R^p in 5D iff p = n/2 = 5/2
+  [PASS] 5D: R -> R/W^2, so sqrt|g| R^p has weight n - 2p: invariant iff p = n/2 (the same p)
+
+[V3] Lambda and G from one scale
+  alpha R^2 about R0: 2*R*R0*alpha - R0^2*alpha = (Mbar^2/2)(R - 2 Lambda) with {Mb2: 4*R0*alpha, Lam: 1/4*R0}
+  [PASS] Mbar^2 = 4 alpha R0, Lambda = R0/4 (= lambda/4 with R0 = lambda)
+  [PASS] GR de Sitter check: R = 4 Lambda reproduces R0
+  [PASS] f'(0) = 0: at R0 = 0 the Planck mass vanishes, so Lambda != 0 is required for gravity
+  [PASS] Lambda / Mbar^2 = 1/(16 alpha): independent of R0
+  observed Lambda/Mbar^2 = 7.151e-121  =>  |alpha| = 8.741e+118
+  [PASS] the observed Lambda needs |alpha| = 8.7e118 (one dimensionless coupling)
+  [PASS] calibration: Starobinsky R + R^2/(6M^2) has scalaron mass^2 = M^2
+  [PASS] pure alpha R^2: scalaron massless (Alvarez-Gaume et al.; eaten by the Weyl vector in Weyl gravity)
+  [PASS] 5D parent R^(5/2): Lambda5 = 3 R0/10, consistent with 5D de Sitter R = (10/3) Lambda5
+
+[V4] No bare vacuum term; the gravity sector is stable
+  [PASS] 4D: sqrt|g| -> W^4 sqrt|g|; sqrt|g| R^2 and sqrt|g| phi^4 (phi -> phi/W) are invariant
+  [PASS] ... but a bare vacuum term sqrt|g| rho0 is not (weight 4): it cannot appear in the Weyl action
+  [PASS] delta(Lambda/Mbar^2)/(Lambda/Mbar^2) = -delta alpha/alpha
+  a loop-size shift delta alpha = 100/(16 pi^2) moves Lambda by 7.2e-120 (relative)
+  [PASS] loop-size delta alpha moves Lambda by ~7e-120 relative
+
+[V5] The matter sector is not: DT's restriction is not unimodular
+  [PASS] vacuum T_ab = rho_v g_ab has trace 4 rho_v
+  [PASS] 44 equation: T_44 = Lambda/kappa - 2 rho_v (the multiplier absorbs it, no condition on Lambda)
+  [PASS] unimodular gravity would drop it (trace-free part of rho_v g_ab = 0) ...
+  [PASS] ... but u4 = 0 gives the FULL Einstein equations: Lambda_eff = Lambda_b - kappa rho_v (vacuum gravitates)
+  [PASS] so the electroweak vacuum must be cancelled to 1 part in ~5e54, as in the SM
+
+[V6] Partners: Q20 cancels their vacuum energy exactly
+  [PASS] each partner level: fermion + opposite-hand commuting copy (same mass, same count) = 0, any m, any mu
+  [PASS] without Q20 the first partner alone adds ~1.8e58 rho_Lambda (V1)
+
+All checks passed.

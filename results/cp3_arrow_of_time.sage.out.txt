@@ -1,0 +1,68 @@
+========================================================================
+[A1] Loschmidt's test: what is even and what is odd under time reversal
+========================================================================
+  [PASS] Newton's equation is T-even: m d^2/dt^2 q(-t) = [m q''](-t) (velocity flips, acceleration does not).
+  [PASS] velocity is T-odd: d/dt q(-t) = -[q'](-t).
+  [PASS] the DT line element (+,-) is T-even: ds^2(-dt, -dx) = ds^2(dt, dx).
+  [PASS] the clock factor phi(v) = dtau/dt is T-even: phi(-v) = phi(v).
+  [PASS] the DT first law is T-odd: reversing a process sends dS -> -dS.
+  [PASS] entropy production sigma = dS - dQ/T is T-odd: the second law sigma >= 0 is the ONLY T-odd input.
+  => DT's dynamics (metric, geodesics, Newton) are T-symmetric, as Loschmidt requires;
+     the arrow sits in one place: the sign of the entropy (= proper-time) increment.
+
+========================================================================
+[A2] One orientation, everywhere: observers and clocks agree (one arrow, not several)
+========================================================================
+  [PASS] two future-directed timelike vectors have positive product: u.w = A B cosh(eta - zeta) > 0.
+  [PASS] their sum is future timelike: |u+w|^2 = A^2 + B^2 + 2AB cosh(eta - zeta) > 0 (the future cone is convex, so entropy increments ADD with one sign).
+  [PASS] an (orthochronous) boost keeps the time component positive: A cosh(eta + th) > 0, so every inertial observer agrees which way entropy grows (S is a scalar, problem 1).
+  [PASS] problems 1-2 clocks are positive factors: phi(v) > 0 for |v| < 1 and sqrt(g00) > 0, so local and remote entropy increments have the SAME sign.
+  [PASS] Tolman bookkeeping leaves the entropy increment unchanged: (sqrt(g00) dQ_loc)/(sqrt(g00) T_loc) = dQ_loc/T_loc.
+
+========================================================================
+[A3] The second law in DT variables is a sum of squares (the arrow = a sign)
+========================================================================
+  [PASS] heat conduction: dS/dt = k (T1 - T2)^2/(T1 T2) >= 0 exactly.
+  [PASS] in a gravitational field the same square appears in Tolman temperatures: k (a1T1 - a2T2)^2/(a1T1 a2T2) >= 0 (problem 2's equilibrium is its zero).
+  [PASS] reversing the process (k -> -k, the Loschmidt partner) gives dS/dt <= 0: the law is the choice of sign of k, i.e. of time orientation.
+
+========================================================================
+[A4] An exact H-theorem (two-state relaxation)
+========================================================================
+  [PASS] dD/dt = -r (p - pi) [logit p - logit pi] (exact).
+  [PASS] logit is strictly increasing (d/dp logit p = 1/(p(1-p)) > 0), so dD/dt <= 0: the H-function falls monotonically.
+  [PASS] numerical spot checks of dD/dt <= 0 (equality only at p = pi).
+  The H-theorem needs the master equation, itself coarse-grained (Stosszahlansatz);
+  the reversible microdynamics behind it is tested next.
+
+========================================================================
+[A5] Kac ring: reversible, recurrent microdynamics; the arrow needs a low-entropy start
+========================================================================
+  S(t)/S_max at t = 0, 5, 10, 20, 50, 100, 200: 0.000, 0.956, 0.997, 0.999, 0.981, 0.995, 1.000
+  [PASS] from a low-entropy start, coarse-grained S rises to near maximum (S(50) > 0.95 S_max).
+  [PASS] the microdynamics is exactly reversible: 60 steps forward then 60 back returns the start.
+  [PASS] Loschmidt's reversed run exists: S falls from 1.000 to 0.000 (anti-second-law history).
+  [PASS] recurrence: at t = N every colour has flipped (m odd) so S = 0 again; at t = 2N the exact start recurs.
+  [PASS] from a TYPICAL start S stays near maximum (min over t < N/2 is 0.981 > 0.95): with no low-entropy boundary there is no arrow.
+
+========================================================================
+[A6] What DT does and does not supply
+========================================================================
+  Supplies: ONE T-odd input (the sign of dS = dtau) in otherwise T-even equations [A1];
+  one orientation shared by every observer and every clock of problems 1-2 [A2]; a
+  second law that is an exact square in DT variables, gravity included [A3, A4].
+  Does not supply: the low-entropy boundary condition [A5]. Identifying entropy with
+  proper time turns the past hypothesis into 'the entropy coordinate has a low end';
+  the non-singular DT cosmology (script 37) removes t = 0 but not the low-S start.
+  [NOTE] the ORIGIN of the low-entropy past stays open (caveat, not a verified claim).
+
+------------------------------------------------------------------------
+VERDICT
+------------------------------------------------------------------------
+Loschmidt's paradox is answered in DT as in statistical mechanics: the dynamics is
+T-symmetric and the arrow comes from a low-entropy start, which DT does not derive.
+What DT adds is placement: the arrow is a single sign (the orientation of the entropy
+= proper-time coordinate), shared by all observers and all clocks, so the thermodynamic
+and temporal arrows are one arrow rather than several needing alignment.
+========================================================================
+CP3 COMPLETE.

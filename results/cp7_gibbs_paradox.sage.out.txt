@@ -1,0 +1,46 @@
+======================================================================
+cp7_gibbs_paradox.sage  (classic problem 7)
+======================================================================
+
+[G1] The paradox: Boltzmann counting
+  [PASS] S_B(2N, 2V) - 2 S_B(N, V) = 2Nk ln 2 (not extensive)
+  [PASS] removing a wall between two identical halves: DeltaS_B = 2Nk ln 2 != 0 (spurious)
+
+[G2] First law with the mass coordinate fixes S(N)
+  [PASS] fixed N: dS = dU/T + (P/T) dV is met by S_B + f(N) for ANY f (the Gibbs gap)
+  mu/T(aU, aV, aN) - mu/T(U, V, N) = -k*log(8/9*sqrt(3)*(pi*U*m/N)^(3/2)*V*a/h^3) + k*log(8/9*sqrt(3)*(pi*U*m/N)^(3/2)*V/h^3) - D[0](f)(N*a) + diff(f(N), N)
+  [PASS] intensive mu (mu/T invariant under U, V, N -> aU, aV, aN) forces f'(N) = -k ln N + c
+  [PASS] CONTROL: f = 0 (Boltzmann) gives mu/T shifted by -k ln a: not intensive
+  [PASS] f = -k(N ln N - N) (c = 0) turns S_B into Sackur-Tetrode Nk[ln(V/(N lam^3)) + 5/2]
+  [PASS] Sackur-Tetrode is exact for the full first law: dS = dU/T + (P/T) dV - (mu/T) dN with mu = kT ln(N lam^3/V)
+  [PASS] Euler relation U = TS - PV + mu N holds (S homogeneous of degree 1)
+  [PASS] c is not fixed by Gibbs: S + cN is still homogeneous (the entropy constant, set by h)
+
+[G3] Mixing with Sackur-Tetrode
+  [PASS] identical gases, equal T and density: DeltaS = 0 exactly (no paradox)
+  [PASS] distinct species: DeltaS = -k (N_A ln x_A + N_B ln x_B)
+  [PASS] equal amounts: DeltaS = 2Nk ln 2; T DeltaS = 2N x kT ln 2 = one bit per particle (cp6)
+
+[G4] Continuity: partial distinguishability
+  [PASS] label read with error eps: JS = ln 2 - H(eps) (= cp6's I(X;Y))
+  [PASS] DeltaS(eps) = 2Nk(ln 2 - H(eps)): 0 at eps = 1/2 (indistinguishable), 2Nk ln 2 at eps -> 0
+  Delta m/sigma =   0.1: JS = 0.001248 nats (ln 2 = 0.693147)
+  Delta m/sigma =   0.5: JS = 0.030311 nats (ln 2 = 0.693147)
+  Delta m/sigma =   1.0: JS = 0.111421 nats (ln 2 = 0.693147)
+  Delta m/sigma =   2.0: JS = 0.336831 nats (ln 2 = 0.693147)
+  Delta m/sigma =   4.0: JS = 0.632720 nats (ln 2 = 0.693147)
+  Delta m/sigma =   8.0: JS = 0.693054 nats (ln 2 = 0.693147)
+  Delta m/sigma =  12.0: JS = 0.693147 nats (ln 2 = 0.693147)
+  [PASS] Gaussian mass labels: JS rises monotonically with Delta m/sigma and stays below ln 2
+  [PASS] small separation JS ~ d^2/8 (d = 0.1: within 1%); large separation -> ln 2 (d = 12: 1e-6)
+
+[G5] Frames
+  [PASS] problem 1's rule (Q = Q0 phi, T = T0 phi): DeltaS = Q/T is the same in every frame
+  [PASS] mixing work T DeltaS scales by phi with T (consistent with cp6's Landauer margin)
+
+[G6] Numbers
+  argon 298.15 K, 1 bar: lambda = 1.5997e-11 m, S = 154.85 J/(mol K); 2R ln 2 = 11.526 J/K
+  [PASS] Sackur-Tetrode argon = 154.8 J/(mol K) (tabulated standard entropy 154.8)
+  [PASS] mixing 1 mol + 1 mol of distinct ideal gases: 2R ln 2 = 11.53 J/K
+
+All checks passed.

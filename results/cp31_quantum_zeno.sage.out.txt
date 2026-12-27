@@ -1,0 +1,55 @@
+======================================================================
+cp31_quantum_zeno.sage  (classic problem 31)
+======================================================================
+
+[Z1] Discrete Zeno: n records of 'still 0' during an unmonitored pi pulse
+  n =   1: survival 0.000000, cos^(2n)(Omega T/2n) = 0.000000
+  n =   2: survival 0.250000, cos^(2n)(Omega T/2n) = 0.250000
+  n =   5: survival 0.605429, cos^(2n)(Omega T/2n) = 0.605429
+  n =  10: survival 0.780546, cos^(2n)(Omega T/2n) = 0.780546
+  n =  50: survival 0.951842, cos^(2n)(Omega T/2n) = 0.951842
+  n = 200: survival 0.987739, cos^(2n)(Omega T/2n) = 0.987739
+  [PASS] survival after n Luders records = cos^(2n)(Omega T / 2n)
+  [PASS] cos^(2n)(a/n) -> 1 as n -> oo: frequent records freeze the evolution
+
+[Z2] Continuous records: the Bloch z-component is a damped oscillator (symbolic)
+  x' = -Gamma*x,  y' = -Gamma*y - Omega*z,  z' = Omega*y
+  [PASS] z'' + Gamma z' + Omega^2 z = 0 identically
+  [PASS] the Liouvillian evolution matches the damped-oscillator solution (max error 2.0e-14, Gamma/Omega = 0.3 ... 40)
+
+[Z3] The crossover of the ensemble is critical damping, Gamma = 2 Omega
+  Gamma/Omega =    0.5: 2 complex eigenvalues, slowest rate 0.250000, Omega^2/Gamma = 2.000000: Rabi oscillation
+  Gamma/Omega =    1.5: 2 complex eigenvalues, slowest rate 0.750000, Omega^2/Gamma = 0.666667: Rabi oscillation
+  Gamma/Omega =    2.5: 0 complex eigenvalues, slowest rate 0.500000, Omega^2/Gamma = 0.400000: relaxation without oscillation (ensemble)
+  Gamma/Omega =   10.0: 0 complex eigenvalues, slowest rate 0.101021, Omega^2/Gamma = 0.100000: relaxation without oscillation (ensemble)
+  Gamma/Omega =  100.0: 0 complex eigenvalues, slowest rate 0.010001, Omega^2/Gamma = 0.010000: relaxation without oscillation (ensemble)
+  [PASS] Liouvillian eigenvalues = {0, -Gamma, -Gamma/2 +- sqrt(Gamma^2/4 - Omega^2)} (max error 5.7e-14)
+  [PASS] complex below Gamma = 2 Omega, real above
+  [PASS] slow rate Gamma/2 - sqrt(Gamma^2/4 - Omega^2) = Omega^2/Gamma + Omega^4/Gamma^3 + ...: Omega^4*e^3 + Omega^2*e
+
+[Z4] Discrete records = continuous records with Gamma = 2/tau
+  [PASS] uninterrupted record: leak rate -ln cos^2(Omega tau/2) / tau = 1/96*Omega^4*tau^3 + 1/4*Omega^2*tau + ..., = half of Omega^2/Gamma at Gamma = 2/tau
+  [PASS] unread records: z_n = cos(Omega tau)^n z_0 decays at 1/2*Omega^2*tau + ..., = Omega^2/Gamma at Gamma = 2/tau
+
+[Z5] The price of freezing
+  tau = 1e-01: information written 1.746e-01 nats per unit time (price kT x this)
+  tau = 1e-02: information written 2.899e-02 nats per unit time (price kT x this)
+  tau = 1e-03: information written 4.050e-03 nats per unit time (price kT x this)
+  tau = 1e-04: information written 5.202e-04 nats per unit time (price kT x this)
+  tau = 1e-05: information written 6.353e-05 nats per unit time (price kT x this)
+  tau = 1e-06: information written 7.504e-06 nats per unit time (price kT x this)
+  [PASS] information written per unit time falls monotonically towards 0 as tau -> 0 (7.5e-06 at 1e-6)
+  each record is nearly certain, so it carries almost no new information: freezing is cheap
+  in recorded information, though the apparatus or bath that writes it still runs at P != 0
+
+[Z6] Status of the quantum Zeno effect in DT (print)
+  Zeno freeze       DIAL         records at rate Gamma pin the state; leak Omega^2/Gamma (Z1-Z3)
+  crossover         CRITICAL     Gamma = 2 Omega separates Rabi oscillation from
+                                 relaxation of the ensemble without oscillation (Z3)
+  discrete = cont.  SAME LIMIT   Gamma = 2/tau (Z4)
+  einselection      ZENO OF ENV  an environment recording position pins pointer states (bp15)
+  update            BAYES        each record is a Luders update, priced kT KL (bp2, Z5)
+  not treated       anti-Zeno    needs a mode continuum (Kofman-Kurizki 2000)
+  ontic: the records and the rate Gamma; epistemic: the observer's conditioned state.
+
+All checks passed.

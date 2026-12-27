@@ -1,0 +1,63 @@
+======================================================================
+cp14_dark_matter.sage  (classic problem 14)
+======================================================================
+
+[D1] The target
+  Omega_c h^2 = 0.1200, Omega_b h^2 = 0.02237, ratio 5.36
+  [PASS] dark matter is 5.4 x the baryons (Planck 2018); baryons are fixed by eta_B (#13), so it is non-baryonic
+
+[D2] Under Q20 DT's spectrum (SM + nu_R) has no candidate
+  active neutrinos: Omega_nu h^2 <= 1.29e-03 = 1.07% of the dark matter
+  [PASS] active neutrinos give < 1.1% of the dark matter
+  [PASS] each active neutrino (m < 0.12 eV) is still relativistic at matter-radiation equality (z_nr = 226 < 3400): hot
+  #13 singlets (m~ = 0.05 eV): tau = 1.0e-14, 1.0e-20, 1.9e-22 s at M = 1e3, 1e6, 7.2e6 GeV
+  [PASS] the leptogenesis singlets of #13 decay in < 1e-10 s (before BBN): not dark matter
+  a singlet with tau > age needs y^2 < 4e-44, mixing^2 < 1e-45 at 1 TeV (y = 1e-25: tau = 1.7e+24 s)
+  [PASS] a singlet of 1 TeV or more can be long-lived only with mixing^2 < 1e-44: its Z exchange, ~ mixing^4, is unobservable
+  partners: absent under Q20 (DT-YM). DT's d <= 4 sector has no other field.
+
+[D3] DT's gravity cannot stand in for dark matter
+  [PASS] a force parallel to u has zero centripetal component (it changes the mass and the path parameter, not the orbit)
+  galaxy (M_b = 6e10 M_sun, v = 200 km/s flat): extra centripetal needed at 30 kpc = 3.39e-11 m/s^2
+  [PASS] a Milky-Way-like rotation curve needs ~3.4e-11 m/s^2 extra at 30 kpc; DT's u4 terms supply 0
+  [PASS] Lambda (#10) gives 3.1e-15 m/s^2 OUTWARD at 30 kpc: wrong sign, 1e-4 of the need
+  c H0 / 2 pi = 1.04e-10 m/s^2 vs Milgrom a0 = 1.2e-10: a coincidence; DT's drift (velocity along x4 ~ H0 x4)
+  is a rescaling of gamma, acts along u, and cannot supply it.
+  u4 = 0 gives Einstein's equations (GR-SM): Newtonian galaxy dynamics, as in GR.
+
+[D4] Without Q20: the partner nu', if stable, is excluded as the dark matter however it was made
+  [PASS] thermal relic at m_1 = 2.9 TeV: Omega h^2 = 0.83, overcloses by x7
+  Z exchange (Dirac doublet, vector coupling): sigma_n = 2.31e-39 cm^2; LZ at 2.9 TeV 8.7e-47; ratio 2.7e+07
+  [PASS] direct detection excludes nu' by > 1e7
+  [PASS] so nu' at 2.9 TeV can be at most 4e-08 of the dark matter (the limit grows with mass), whatever the production (thermal or not)
+  charged partners lie below m by 53 MeV (mu) and 888 MeV (tau) at tree level; electroweak loops raise them
+  [PASS] so partner parity alone does not make nu' stable: the lighter tau partner is below it by d/2 at tree level
+  inelastic escape (Tucker-Smith-Weiner): needs a Majorana splitting delta > 410 keV (xenon)
+  [PASS] the inelastic threshold is ~400 keV
+  [PASS] both bilinears are antisymmetric (non-zero for anticommuting fields)
+  m = 3, |mu| = 1:  psi^T C psi -> |E| = [2.00000000000000, 4.00000000000000];  psi^T C g5 psi -> |E| = [3.16227766016838]
+  [PASS] psi^T C psi splits a Dirac level into m +- mu (pseudo-Dirac), for either phase of mu
+  [PASS] psi^T C gamma5 psi (DT's C5, #8b) keeps it EXACTLY Dirac: |E| = sqrt(m^2 + mu^2) twice, any phase
+  with Yukawa mixing (m_D^2 = m_nu M_R, m_nu = 0.05 eV; M_R = 1e3-7.2e6 GeV; level 2.9-10 TeV):
+    DT's bilinear: largest nu' splitting 5.6e-84 GeV;  psi^T C psi instead: delta/m_nu = 2.000-2.000
+  [PASS] comparison model, Yukawa in BOTH chiral channels (not DT-YM's, see [D7]): exactly Dirac (< 1e-60 GeV)
+  [PASS] even psi^T C psi would give only delta = 2 m_nu ~ 0.1 eV, 1e7 short of 400 keV
+  coloured partners are stable too (partner_stability [C]): strongly interacting relics, a further
+  problem. Q20 is required anyway (asymptotic freedom, DT-YM).
+
+[D5] What DT allows, each with a premise DT does not supply
+  [PASS] a third singlet N1 (7 keV, sin^2 2theta = 1e-10) lives 3e+25 s (three neutrinos) >> age (4.4e+17 s)
+  [PASS] Dodelson-Widrow production at the X-ray limit gives Omega h^2 = 0.015 < 0.12: underproduced x8
+  [PASS] #13 leaves |L| = 51/28 |B|: L6 = 1e6 n_L/s = 1.6e-04, far below the L6 ~ 1-10 Shi-Fuller needs
+  [PASS] if N1 is the dark matter, the lightest active neutrino gets <= 2e-07 eV: Sum m_nu = 0.0588 eV (normal order)
+  [PASS] a 1e17 g black hole outlives the universe (photon-only Hawking time 8e+25 s; still >> t_U with x1e-2 for all SM species; DT emission is Hawking's, BHE)
+  PBH window ~1e17-1e22 g is open in DT exactly as in GR; formation needs a premise.
+  A QCD axion would be an added 4D field (#11: no Wilson-line axion in DT).
+
+[D7] The partner doublet mixed with its singlet by the Higgs value: how large can its Majorana splitting be?
+  one singlet, Majorana mass 1 MeV to 1e15 GeV: largest splitting 5.00e-05 keV at 10^6.50 GeV
+  [PASS] one singlet: the splitting never exceeds the light mass, 0.05 eV, against the ~400 keV needed
+  two singlets: light mass 0.050 eV, doublet splitting 1524 keV, cancellation in the light mass 1 in 1e+10
+  [PASS] control: two singlets that cancel in the light mass to 1 part in 1e10 can exceed the threshold
+
+All checks passed.

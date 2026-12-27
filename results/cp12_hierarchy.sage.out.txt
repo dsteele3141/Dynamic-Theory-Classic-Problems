@@ -1,0 +1,37 @@
+======================================================================
+cp12_hierarchy.sage  (classic problem 12)
+======================================================================
+
+[H1] The size of the problem
+  y_t = 0.991; delta m_H^2 / m_H^2: Planck cutoff 1.42e+31, partner at 2.9 TeV 20.1
+  [PASS] y_t = sqrt(2) m_t / v = 0.99
+  [PASS] Planck cutoff: m_H^2 cancelled to ~1 part in 1e31 (1.4e31)
+  [PASS] one partner at 2.9 TeV (no Q20): cut-off estimate ~1 in 20 (mild)
+  [PASS] the threshold formula at mu = M gives 40 m_H^2, twice the cut-off estimate
+  |H|^2 coefficient in units 3 y^2 M^2/8 pi^2 at mu = M: one chirality 1.000000, both 2.000000
+  [PASS] DT-YM's coupling: |H|^2 coefficient (3 y^2 M^2/8 pi^2)(1 - 2 log(M^2/mu^2)); as m_H^2 = -2 m^2 the shift of the physical m_H^2 at mu = M is -3 y^2 M^2/4 pi^2 (-40 m_H^2); a coupling of both chiralities would double it
+
+[H2] Partners: Q20 cancels their Higgs-mass contribution exactly
+  [PASS] the two hands have the same partner masses (bulk_mode_cancellation [A])
+  [PASS] one level: hand H (fermion) + opposite hand O (commuting, same vertex) = 0, any M, L, mu
+  [PASS] any finite tower (3 levels, arbitrary masses) cancels level by level
+  uncancelled signed shift / (3 y^2 M^2/4 pi^2) at log(M^2/mu^2) = -2, 0, 1, 3: [-5.0, -1.0, 1.0, 5.0]
+  [PASS] without Q20 the shift is -(3 y^2 M^2/4 pi^2)(1 - 2 log(M^2/mu^2)), with the sign of the potential of [H1], at four scales
+
+[H3] Gravity: no heavy threshold; Weyl weights
+  [PASS] alpha R^2: alpha dimensionless, scalaron mass^2 = (f' - R f'')/(3 f'') = 0 (no Planck-mass particle)
+  [PASS] mu^2 |H|^2 has Weyl weight 2 (forbidden in a Weyl-invariant action, like the vacuum term, weight 4)
+  [PASS] lambda |H|^4 and the Yukawas psi-bar H psi have weight 0 (allowed)
+  gravity's dim-reg correction (no heavy states): delta m_H^2 / m_H^2 ~ m_H^2/(16 pi^2 Mbar^2) = 1.7e-35
+  [PASS] gravity's correction is negligible (1.7e-35 of m_H^2)
+
+[H4] The edge-allowed Majorana mass (#8b): Vissani bound
+  delta m_H^2 = y^2 M_R^2/(4 pi^2) with y^2 = 2 m_nu M_R/v^2  ->  M_R < 7.21e+06 GeV
+  [PASS] delta m_H^2 = m_H^2 exactly at M_R_max
+  [PASS] naturalness needs M_R < ~7e6 GeV (Vissani 1998: ~1e7)
+  [PASS] thermal leptogenesis (M_1 >~ 1e9 GeV) is above it by > 100: a tension for #13
+
+[H5] What remains
+  [PASS] v / Mbar = 1e-16 is not predicted (two independent scales: mu^2 in the matter sector, R0 in gravity)
+
+All checks passed.

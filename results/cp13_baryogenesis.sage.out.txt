@@ -1,0 +1,46 @@
+======================================================================
+cp13_baryogenesis.sage  (classic problem 13)
+======================================================================
+
+[B1] The target
+  eta_B = n_B/n_gamma = 6.127e-10;  Y_B = n_B/s = 8.70e-11
+  [PASS] eta_B = 6.1e-10 (Planck 2018, Omega_b h^2 = 0.0224)
+  [PASS] Y_B = 8.7e-11
+
+[B2] B violation in DT: the SM anomaly and sphaleron equilibrium
+  [PASS] Delta B = Delta L = n_g = 3 per sphaleron; B - L has no SU(2)^2 anomaly
+  [PASS] vector-like partner levels (L and R doublets) leave the anomaly at the zero modes' value
+  B/(B - L) = 28/79
+  [PASS] sphaleron equilibrium: B = 28/79 (B - L) (Harvey-Turner, recomputed)
+  [PASS] so B - L = 0 forces B = 0: sphalerons erase any B + L excess
+
+[B3] Electroweak baryogenesis fails in DT, as in the SM
+  one-loop phi_c/T_c = 4 E v^2/m_H^2 = 0.148 (needs >~ 1); perturbative endpoint m_H = 48 GeV
+  [PASS] m_H = 125.1 GeV above the lattice endpoint 72 GeV: crossover, no bubbles
+  [PASS] one-loop strength phi_c/T_c = 0.15, far below the >~ 1 needed
+  CKM CP measure J prod(dm^2)/T^12 = 1.2e-19  vs eta_B = 6.1e-10
+  [PASS] CKM CP violation ~1e-19: an indicative measure, > 1e9 below eta_B; under Q20 no partners change it
+  [PASS] partners: none under Q20; without Q20 a 2.9 TeV state at T = 160 GeV is suppressed by e^-18
+
+[B4] B - L violation is needed; the edge Majorana mass is DT's only source
+  [PASS] every SM d <= 4 term and the Dirac nu Yukawa conserve B - L; only M_R N^T C N (#8b) breaks it, by 2
+  Y_N^eq = 3.90e-03;  Davidson-Ibarra with kappa = 1: M_1 > 6.39e+08 GeV
+  [PASS] Y_N^eq = 135 zeta(3)/(4 pi^4 g*) = 3.9e-3
+  [PASS] hierarchical thermal leptogenesis needs M_1 > 6e8 GeV even with no washout
+  m* = 1.07e-03 eV
+  [PASS] equilibrium neutrino mass m* = 1.07e-3 eV (GR's expansion rate, recovered in DT)
+  [PASS] int_0^inf z^3 K1(z) dz = 3 pi/2 (zero-initial-abundance production)
+  min over K in [1e-4, 1e3] of M_1,DI / M_1,natural = 18.8 at K = 0.45
+  [PASS] for every washout K, the leptogenesis minimum exceeds the natural maximum (gap >= ~19)
+
+[B5] Resonant leptogenesis fits the natural window
+  [PASS] resonance: epsilon enhancement x a/(x^2 + a^2) peaks at 1/2 when M_i^2 - M_j^2 = M Gamma
+  M = 1e6 GeV, m~ = 0.05 eV: K = 47, kappa = 0.005, eps needed = 1.2e-05, Gamma/M = 6.6e-11, (M_i^2 - M_j^2)/M^2 ~ 5.4e-06
+  [PASS] strong washout (K ~ 47): kappa ~ 5e-3, independent of initial abundance
+  [PASS] needed eps ~ 1e-5 << 1/2: a mild degeneracy dM/M ~ 3e-6 suffices
+  [PASS] window: sphalerons active at T ~ M/z_B for M >~ 1.1 TeV (z_B = 8.3, T_sph = 131.7 GeV); natural for M < 7.2e6 GeV
+
+[B6] Test
+  Majorana completion -> neutrinoless double beta decay; Dirac gives m_bb = 0 exactly (#8 [N5]).
+
+All checks passed.

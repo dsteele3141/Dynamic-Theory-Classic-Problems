@@ -1,0 +1,48 @@
+======================================================================
+cp8_neutrino_mass.sage  (classic problem 8)
+======================================================================
+
+[N1] B - L in DT's content
+  [PASS] Yukawas (and the Dirac nu term) are gauge invariant (sum Y = 0)
+  [PASS] ...and conserve B - L (sum = 0); gauge terms conserve it trivially
+  SU3^2 (B-L)   without nu_R:     0   with nu_R:     0
+  SU2^2 (B-L)   without nu_R:     0   with nu_R:     0
+  Y^2 (B-L)     without nu_R:     0   with nu_R:     0
+  Y (B-L)^2     without nu_R:     0   with nu_R:     0
+  grav (B-L)    without nu_R:    -1   with nu_R:     0
+  (B-L)^3       without nu_R:    -1   with nu_R:     0
+  [PASS] mixed anomalies of B - L with SU(3)^2, SU(2)^2, Y^2, Y vanish: B - L is an exact global symmetry of the gauge theory
+  [PASS] without nu_R: gravitational and cubic B - L anomalies are -1 per generation
+  [PASS] one nu_R block per generation cancels both (B - L anomaly-free also with gravity)
+
+[N2] Partners cannot give neutrinos mass
+  [PASS] a vector-like partner mass psi-bar_L psi_R pairs a block with its conjugate: B - L = q - q = 0
+  [PASS] Weinberg operator LLHH: gauge invariant (sum Y = 0) but B - L = -2
+  [PASS] => no diagram built from B - L conserving vertices (SM + partners) generates it, at any order
+  if a c = 1 Weinberg term arose at the partner scale: m_nu = v^2/(2 M) = 10.5 GeV
+  [PASS] such a term would give m_nu ~ 10 GeV; data need c <= 4.8e-12 (B - L exactness is required)
+  [PASS] oscillations: Dm2_21, Dm2_31 > 0 need at least two massive neutrinos; minimal DT has none, so one block (nu_R) or one B - L breaking term must be added
+
+[N3] Dirac option: nu_R block + Yukawa
+  y_nu(m3 = 0.0501 eV) = 2.88e-13;  y_e = 2.94e-06;  ratio 9.8e-08
+  [PASS] Dirac Yukawa y_nu = sqrt2 m3/v = 2.9e-13 (1e-7 of y_e); lepton number exact: no 0nu2beta
+
+[N4] Majorana option: add M_R (seesaw)
+  [PASS] eigenvalues (M -+ sqrt(M^2 + 4 m_D^2))/2 exactly; product = -m_D^2
+  [PASS] light eigenvalue = -m_D^2/M + m_D^4/M^3 + ... (seesaw); heavy = M + m_D^2/M + ...
+  [PASS] below M this is the Weinberg operator with coefficient y^2/M (B - L = -2): m = y^2 v^2/(2M)
+  y = 1: M = 6.05e+14 GeV;  M = 2.9 TeV: y = 2.19e-06 (= 0.75 y_e), |U|^2 = 1.7e-14
+  [PASS] y = 1 needs M = 6.0e14 GeV; M at the partner scale needs y = 2.2e-6 (0.75 y_e)
+  [PASS] partner-scale seesaw mixing |U|^2 = m/M ~ 2e-14: far below collider reach (~1e-6)
+
+[N5] The test: neutrinoless double beta decay
+  NO (m1 = 0): Sum m = 0.0587 eV, m_bb in [1.44, 3.66] meV
+  IO (m3 = 0): Sum m = 0.0990 eV, m_bb >= 18.7 meV
+  [PASS] minimal sums: NO 0.059 eV, IO 0.099 eV
+  [PASS] IO Majorana at best-fit angles: m_bb >= 19 meV, below KamLAND-Zen's 28-122 meV; NO (m1 = 0): 1.4-3.7 meV
+  IO minimum over m3: 18.67 meV at the best fit; 15.0 meV at sin^2 th12 = 0.341 (3 sigma)
+  [PASS] IO: with sin^2 th12 at its 3 sigma limit the minimum falls to about 15 meV
+  [PASS] NO with m1 = 3 meV: the three terms close a triangle, so light exchange can cancel (m_bb = 0 for some phases)
+  [PASS] Dirac option predicts m_bb = 0 exactly (B - L exact); Majorana gives m_bb > 0 in IO
+
+All checks passed.

@@ -1,0 +1,58 @@
+========================================================================
+[T1] DT's heat for a moving body is phi times the rest-frame heat
+========================================================================
+  [PASS] dE - F dx = phi dM identically in (dM, dv); residual = 0
+  [PASS] at fixed M (dM = 0) the heat is zero: acceleration is pure work
+
+========================================================================
+[T2] Lab-frame temperature = integrating factor of DT's heat = T0 phi
+========================================================================
+  [PASS] T_lab = (dE - F dx)/dS = T0 sqrt(1 - v^2); residual = 0
+  => DT selects Planck-Einstein for the temperature that integrates DT's heat.
+
+========================================================================
+[T3] Uniqueness by exactness (the argument that fixed phi in SR-EM)
+========================================================================
+  [PASS] closure d/dv[phi/(g h)] = 0 with h = phi holds
+  [PASS] closure fails for Ott's h = 1/phi (residual nonzero)
+  [PASS] closure fails for Landsberg's h = 1 applied to DT's heat (residual nonzero)
+  => with DT's heat, an exact (state-function) entropy forces T = T0 phi.
+
+========================================================================
+[T4] The temperature factor is the clock factor: T/T0 = dtau/dt = phi
+========================================================================
+  [PASS] T_lab/T0 equals the SR-EM integrating factor phi(v) = dtau/dt
+  => a moving body's temperature runs slow exactly as its clocks do (DT: time = scaled entropy).
+
+========================================================================
+[T5] Frame consistency: the same dS in every frame
+========================================================================
+  [PASS] phi(v')^2 = (1 - v'^2) for phi(v') = phi(v) phi(u)/(1 - u v)
+  [PASS] (dE' - F' dx')/(T0 phi(v')) = dM/T0 after a boost (dM part); residual = 0
+  [PASS] ... and the dv part vanishes in every frame; residual = 0
+  [PASS] beta^0 = 1/T_lab and sqrt(beta.beta) = 1/T0 (signature +,-)
+
+========================================================================
+[T6] Where Ott and Landsberg sit
+========================================================================
+  [PASS] heat_Ott - heat_DT = gamma v^2 dM (nonzero for v != 0): Ott's split is not DT's first law
+  [PASS] Ott's temperature gamma T0 integrates Ott's heat (internally consistent, different split)
+  => DT: frame temperature T0 phi (Planck-Einstein) for DT's heat; invariant T0 = 1/|beta|
+     (Landsberg's quantity); Ott corresponds to a heat-work split DT's first law does not make.
+
+========================================================================
+[T7] With pressure (Planck 1908): the result is unchanged
+========================================================================
+  [PASS] dE + P dV - F dx = phi (dU0 + P dV0) = phi dQ0; residual = 0
+  => T_lab = T0 phi with pressure too (P dV and the 4/3 momentum term included).
+
+========================================================================
+[T8] What a thermometer sees (Costa-Matsas, Landsberg): no single reading
+========================================================================
+  [PASS] transverse reading T(pi/2) = T0 phi (Planck-Einstein)
+  [PASS] geometric mean of head-on and tail readings = T0 (Landsberg's invariant)
+  [PASS] head-on reading T0 sqrt((1+v)/(1-v)) exceeds T0 for v > 0 (Doppler, not Ott)
+  => the spectrum is anisotropic, so a detector reading is not a temperature; the frame
+     temperature is defined by the first law, and DT's first law gives T0 phi.
+
+ALL [T] PASS: cp1_rel_temperature

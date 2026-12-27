@@ -1,0 +1,55 @@
+======================================================================
+cp16_weyl_curvature.sage  (classic problem 16)
+======================================================================
+
+[W1] The target: how special the beginning was
+  S_CMB = 5.28e+89 k_B, S_max (1e80 baryons in one hole) = 7.42e+122 k_B, ratio 7.1e-34
+  [PASS] photon entropy now ~5e89 k_B
+  [PASS] maximum (one hole of all the baryons) ~7e122 k_B (Penrose's 10^123)
+  [PASS] the start sits below 1e-33 of the maximum entropy
+  phase-space fraction ~ exp(-S_max) = 10^(-3.2e+122)  (Penrose: 10^(-10^123))
+
+[W2] Weyl curvature: zero for FRW, large for black holes
+  [PASS] flat FRW: every component of the 4D Weyl tensor vanishes, for any a(t)
+  Schwarzschild: C_abcd C^abcd = 48*Mb^2/r^6
+  [PASS] Schwarzschild: C^2 = 48 M^2/r^6 (all its curvature is Weyl)
+  one solar mass: as gas ~2.4e+58 k_B, as a hole 1.05e+77 k_B
+  [PASS] collapsing a solar mass into a hole raises its entropy by > 1e18
+
+[W3] On DT's 5D geometry: FRW x mass axis (selected case, g44 = -1)
+  40 nonzero components; each / (b b'' - b'^2) is one of ['-1/2/b(t)^2', '-1/6', '-1/6*b(t)^2', '1/2/b(t)^2', '1/6', '1/6*b(t)^2']
+  [PASS] 5D Weyl of FRW x axis is NOT zero for general b(t)
+  [PASS] every nonzero component is (b b'' - b'^2) x a factor free of derivatives of b
+  de Sitter e^(Ht)  : b b'' - b'^2 = 0
+  radiation t^(1/2) : b b'' - b'^2 = -1/2/t
+  matter t^(2/3)    : b b'' - b'^2 = -2/3/t^(2/3)
+  [PASS] de Sitter b = e^(Ht): b b'' - b'^2 = 0, so the 5D Weyl tensor vanishes
+  power law b = t^p: (b b'' - b'^2)/t^(2p-2) = -p
+  [PASS] power-law FRW (radiation p = 1/2, matter p = 2/3) has b b'' - b'^2 = -p t^(2p-2) != 0
+  4D traceless Ricci (00) = 3/2*(diff(a(t), t)^2 - a(t)*diff(a(t), t, t))/a(t)^2
+  [PASS] the 4D traceless Ricci (rho + p) of FRW is the same combination: (00) = -(3/2)(a a'' - a'^2)/a^2
+  [PASS] so the hypothesis on DT's 5D Weyl tensor holds iff dH/dt = 0 (rho + p = 0: de Sitter start)
+
+[W4] DT's action does not supply it; the C^2 term and Weyl weights
+  Weyl weight of sqrt|g| C^2 = n - 4; of sqrt|g| R~^(n/2) = 0
+  [PASS] sqrt|g| C^2 is Weyl-invariant only in n = 4
+  [PASS] sqrt|g| R~^(n/2) is Weyl-invariant in every n (cp10 [V2])
+  [PASS] in DT's 5D parent a polynomial C^2 term has weight 1: forbidden; (C^2)^(5/4) would be needed
+  Williams' Eqs 39/67 contain R~^2 + F^2 and no C^2 (weyl_ghilencea_comparison); in the natural
+  gauge they are Einstein + Lambda + Proca, which admit FRW (C = 0) and Schwarzschild-de Sitter
+  (C != 0) alike: the action selects neither, so the hypothesis remains a boundary condition.
+  [PASS] Schwarzschild-de Sitter (C != 0) solves the vacuum equations R_ab = -Lambda g_ab (signature (+,-,-,-), Sage's Ricci)
+
+[W5] DT's arrow orients the hypothesis
+  cp3: the sign of dS = dtau is DT's one T-odd input and is the same for every observer;
+  the Kac ring showed the low-entropy start is needed and not supplied. The hypothesis supplies
+  it as C = 0 at the past end; [W3] sharpens it on DT's geometry to rho + p = 0 there.
+  [PASS] entropy ordered start < now (SMBH-dominated, ~3e104) < maximum: the arrow points from low to high Weyl
+
+======================================================================
+SUMMARY: DT does not derive the Weyl curvature hypothesis: its action (R~^2 + F^2) allows
+conformally flat and Weyl-curved solutions alike, and the C^2 term that could suppress Weyl
+curvature is an added premise in 4D and forbidden as a polynomial in 5D. Stated on DT's 5D
+geometry the hypothesis is sharper: C_5 = 0 on FRW x axis iff dH/dt = 0, a de Sitter
+(vacuum) beginning, the family DT's R~^2 admits at any curvature.
+======================================================================

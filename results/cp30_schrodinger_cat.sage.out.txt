@@ -1,0 +1,45 @@
+======================================================================
+cp30_schrodinger_cat.sage  (classic problem 30)
+======================================================================
+
+[C1] The first link carries the information: the decay product
+  N = 4001 modes, spacing 0.01, band +-20 gamma, recurrence t = 628: max |P_e - e^(-gamma t)| = 3.9e-02
+  N = 4001 modes, spacing 0.05, band +-100 gamma, recurrence t = 126: max |P_e - e^(-gamma t)| = 5.3e-03
+  t = 0: P_e = 1.000000, exp(-gamma t) = 1.000000, S(atom) = S(radiation) = h(P_e) = 0.000000
+  t = 1: P_e = 0.369032, exp(-gamma t) = 0.367879, S(atom) = S(radiation) = h(P_e) = 0.658439
+  t = 2: P_e = 0.135324, exp(-gamma t) = 0.135335, S(atom) = S(radiation) = h(P_e) = 0.396383
+  t = 3: P_e = 0.049623, exp(-gamma t) = 0.049787, S(atom) = S(radiation) = h(P_e) = 0.197404
+  t = 4: P_e = 0.018197, exp(-gamma t) = 0.018316, S(atom) = S(radiation) = h(P_e) = 0.090936
+  t = 5: P_e = 0.006673, exp(-gamma t) = 0.006738, S(atom) = S(radiation) = h(P_e) = 0.040081
+  [PASS] exponential decay from the mode continuum: the deviation falls 7.4x as the band widens 5x, to 5.3e-03 (finite-band correction)
+  atom + radiation stay pure, so the radiation holds the same entropy h(P_e) as the atom:
+  'decayed or not' is carried by the emitted quantum, and is a record once it escapes or is absorbed
+
+[C2] Scattering decoherence of a displaced body (symbolic)
+  [PASS] long wavelength: 1 - sin(u)/u = -1/120*u^4 + 1/6*u^2 + O(u^6)
+  [PASS] short wavelength: 1 - sin(u)/u -> 1, every collision is a full record
+  [PASS] Maxwell-Boltzmann: normalised (1) and <p^2> = 3*T*k_B*m
+  [PASS] long-wavelength decoherence rate Gamma <k^2> dx^2 / 6 = Gamma m k_B T dx^2 / (2 hbar^2)
+
+[C3] The cat's own thermal glow (symbolic Planck integrals)
+  [PASS] int x^2/(e^x - 1) = 2*zeta(3) and int x^3/(e^x - 1) = 1/15*pi^4
+  mean thermal photon energy = 1/30*pi^4/zeta(3) k T = 2.7012 k T
+  third law (bp12 I1): T > 0 for every body, so the cat radiates inside any box
+
+[C4] Time scales (print; estimates)
+  air, 300 K, 1 atm: 3.60e+26 collisions/s; thermal wavelength 1.9e-11 m << dx = 1e-02 m, so each
+    collision is a full record: decoherence time ~ 2.8e-27 s
+  the cat's own glow (vacuum, any walls): 66 W, 5.7e+21 photons/s, wavelength ~2e-05 m << dx:
+    decoherence time ~ 1.8e-22 s
+  poison acting: ~1 s; a cat-sized superposition lasts ~2e-22 of that
+
+[C5] Status of Schrodinger's cat in DT (print)
+  first link        CORRELATION   a record once it escapes or is absorbed: the product carries 'decayed or not' (C1)
+  later links       REDUNDANT     counter, poison and cat each copy the record
+  the cat           DEFINITE      decohered in ~3e-27 s (air) or ~2e-22 s (own glow) (C2-C4)
+  closed box        CAT RADIATES  T > 0: its state is recorded by its own surroundings (C3, bp12)
+  alive or dead     ONTIC CHANCE  Born weights; opening the box is Bayes on the record (cp27)
+  standard parts    CREDITED      decoherence answer: Joos-Zeh, Zurek, Tegmark, Schlosshauer;
+                                  DT adds the P dial reading and the third-law floor
+
+All checks passed.

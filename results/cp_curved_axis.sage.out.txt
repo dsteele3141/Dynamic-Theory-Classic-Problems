@@ -1,0 +1,46 @@
+======================================================================
+cp_curved_axis.sage  (classic problems 2, 4, 10, 14, 16)
+======================================================================
+
+[X2] Tolman-Ehrenfest along a curved axis (static body, any f(r), any A(y))
+  [PASS] hydrostatic equilibrium in r: dp + (rho + p) d ln sqrt(g00) = 0 for T sqrt(g00) = const
+  [PASS] hydrostatic equilibrium along the axis: the same rule, T ~ e^{-A}
+  [PASS] local surface-gravity factor sqrt(g00) a = f'/2 on every slice: kappa, and T = kappa/2pi, do not depend on y
+
+[X4] Equivalence principle on a curved axis
+  [PASS] Gamma^a_{b y} = A' delta^a_b: the term from motion along the axis, -2 A' u^y u^a, is parallel to u
+  [PASS] so it leaves the 3-velocity unchanged: d(u1/u0) = 0
+  [PASS] ds on every slice = e^{A} ds_4: a bound mode of any profile chi(y) has the action -m_eff Int ds_4, m_eff = m <e^A>; one number per body, so it cancels
+  short-distance term of the edge potential: force correction 2 l^2/r^2 = 7.8e-24 at MICROSCOPE's orbit (l = 14 um)
+  [PASS] any composition dependence of that term is below 1e-23, against MICROSCOPE's 1e-15
+
+[X10] Cosmological constant on a curved axis
+  [PASS] kappa^2 P = 6 A'^2 - 6 H^2 e^{-2A}
+  [PASS] at a smooth edge (A = A' = 0): kappa^2 P(0) = -6 H^2, so zero pressure at zero density is H = 0
+  [PASS] with H = 0 and A = -y/l gravity still exists: 1/G = L_A/G5, L_A = Int e^{2A} dy = l/2 finite and non-zero
+  size needed for the observed value: |P(0)|/P_1 = Omega_L (H0 l/c)^2 = 7.1e-63 at l = 14 um
+  five-dimensional gravity scale: M_5 = (Mbar^2/L_A)^(1/3) > 5.5e+08 GeV for l < 14 um
+  [PASS] M_5 is an intermediate scale, 1e8-1e9 GeV (bears on problem 12)
+
+[X14] Rotation curves
+  edge: relative change of Newton's potential at 30 kpc, 2 l^2/3 r^2 = 1.5e-52
+  [PASS] at the edge rotation curves are Einstein's
+  axis without the edge (Mannheim): v^2/c^2 = N beta/r + N gam_s r/2 + gam0 r/2 - kap0 r^2
+     r(kpc)  Newton  own-linear  universal  quadratic   [1e-11 m/s^2]   v(km/s)  v_Newton
+        10     8.37      1.46       1.38      -0.26                    184       161
+        20     2.09      1.46       1.38      -0.53                    165       114
+        30     0.93      1.46       1.38      -0.79                    166        93
+        50     0.33      1.46       1.38      -1.32                    169        72
+  extra inward acceleration at 30 kpc: 2.04e-11 m/s^2; needed for a flat 200 km/s: 3.39e-11 (ratio 0.60, no fit made here)
+  [PASS] the extra acceleration is of the size needed (within a factor 2) with no dark matter
+  [PASS] Mannheim's curve is flat to 15% from 20 to 50 kpc while Newton's falls by 37%
+  [PASS] the universal term alone is an acceleration gam0 c^2/2 of about 1.4e-11 m/s^2 for every galaxy
+
+[X16] Weyl curvature of FRW on a curved axis
+  independent non-zero components: 10
+  [PASS] each equals its flat-axis value times e^{2A} (no index along the axis) or 1 (two indices), for any A(y)
+  [PASS] each flat-axis value is (b b'' - b'^2) times a factor free of derivatives
+  [PASS] so C5 = 0 iff d/dt(b'/b) = 0: a de Sitter start, on the flat and on every curved axis
+  [PASS] Schwarzschild is Ricci-flat, hence also a vacuum solution of the Weyl action (Bach = 0), as FRW is: the C^2 term does not select C = 0
+
+ALL cp_curved_axis CHECKS PASS

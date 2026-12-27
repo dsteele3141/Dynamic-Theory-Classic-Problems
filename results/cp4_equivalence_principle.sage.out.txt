@@ -1,0 +1,56 @@
+========================================================================
+[E1] m_inertial = m_gravitational: gamma multiplies the whole action
+========================================================================
+  [PASS] the Euler-Lagrange equation divided by gamma contains no gamma: the same gamma weights inertia (xdot^2 term) and weight (Phi term), so m_i/m_g = 1 for every body.
+  [PASS] Newtonian limit: sqrt(1 + 2 Phi - v^2) = 1 + Phi - v^2/2 + O(3): kinetic and potential terms carry the same mass gamma.
+  [PASS] Newtonian free fall: EL = gamma (x'' + Phi'(x)), so a = -Phi'(x), independent of gamma (Galileo).
+
+========================================================================
+[E2] A force parallel to the 4-velocity only reparametrises the path
+========================================================================
+  [PASS] x(lam) = y(sigma(lam)), y geodesic  =>  x'' + Gamma x' x' = (sigma''/sigma') x' exactly (generic connection): a force along u changes the parameter along the path, not the path.
+  [PASS] du^mu/ds = -eps(s) u^mu (any eps, any material) gives d(u^1/u^0)/ds = 0: the 3-velocity, hence the trajectory, is unchanged.
+
+========================================================================
+[E3] DT's mass non-conservation acts along u: WEP survives u4 != 0
+========================================================================
+  [PASS] Eq 62's u4 term is -(a0 u4/gamma) u_mu = -eps u_mu with eps = (1/gamma) dgamma/ds: exactly parallel to u_mu for ANY u4 and ANY gamma (no transverse component).
+    rest frame: Int d_x gamma = 0,  Int d_t gamma = Mdot
+  [PASS] for a body whose mass changes (Mdot != 0) and which breathes, Int d_x gamma d^3x = 0 and Int d_t gamma d^3x = Mdot: the net internal term is (Mdot, 0, 0, 0), parallel to u in the rest frame.
+  => both u4-dependent terms are parallel to u (E2): they change the body's mass and
+     the parameter along its path, not its worldline. Free fall stays universal for any composition-
+     dependent mass non-conservation, at point/compact-body order.
+  [PASS] hence the Eotvos parameter from DT's mass non-conservation is eta = 0 exactly (point/compact-body order; spin and tidal terms not treated).
+
+========================================================================
+[E4] What could give eta != 0: an x4-dependent metric (excluded by GR-SM)
+========================================================================
+    u4(Ti) = 9.07e-31, u4(Pt) = 4.31e-30, Delta u4 = 3.41e-30
+    MICROSCOPE -> |k4| < 2.06e+03 per metre of x4
+  [PASS] Delta u4 (Pt - Ti) ~ 3.5e-30: DT's native mass non-conservation differs by material.
+    x4(Pt) - x4(Ti) = 4.64e-04 m; allowed |Delta g| between them = 2 k4 dx4 = 1.92
+  [PASS] MICROSCOPE does not constrain the x4-gradient usefully: the allowed metric change between Ti and Pt on the mass axis is of order 1 (> 0.1), because Delta u4 ~ 1e-30 suppresses the signal.
+  The inverse-square law already excludes x4-dependence outright (graviton_halfline [C]),
+  so the metric gradient is selected to zero by gravity itself; MICROSCOPE is consistent
+  with that but adds no useful bound.
+
+========================================================================
+[E5] Strong EP (Nordtvedt) in the recovered sector
+========================================================================
+  [PASS] Nordtvedt parameter eta_N = 4 beta - gamma - 3 = 0 for GR's beta = gamma = 1, which DT recovers under u4 = 0 (GR-SM): lunar laser ranging satisfied by recovery.
+  [NOTE] Mach's principle (inertia from distant matter) is not addressed: in DT the
+  inertial weight is the local density gamma, not an integral over the universe.
+
+------------------------------------------------------------------------
+VERDICT
+------------------------------------------------------------------------
+DT recovers the equivalence principle: one gamma weights both inertia and gravity, so
+free fall is universal. Relaxing mass conservation does not break it, which is the new
+result: every u4 term acts along the 4-velocity, changing a body's mass and path parameter but
+not its worldline, so eta = 0 exactly at compact-body order. MICROSCOPE therefore does
+not bound DT's 1e-31 mass non-conservation (a hoped-for test that turns out not to
+apply); it could only see an x4-dependent metric, and not usefully, since the inverse-square law
+already selects x4-independence. The equivalence principle in DT is structural and
+robust to the very relaxation that gives DT its predictions.
+========================================================================
+CP4 COMPLETE.

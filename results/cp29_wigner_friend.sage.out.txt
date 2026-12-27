@@ -1,0 +1,72 @@
+======================================================================
+cp29_wigner_friend.sage  (classic problem 29)
+======================================================================
+
+[W1] An isolated friend (P = 0) holds no record
+  Wigner: P(Phi+) = 1.000000000000; friend's collapsed account: 0.500
+  [PASS] isolated friend: Wigner predicts P(Phi+) = 1, the collapsed account 1/2, and S(S+F) = 2.2e-16: no record is written, so the friend is not a knower
+  [PASS] the premeasurement is undone exactly (fidelity 1.000000000000): P = 0 is reversible
+
+[W2] A physical friend: the lab writes the record
+  theta = 0.1963, M =  1: V = 0.923880, S(S+F) = 0.161730
+  theta = 0.1963, M =  5: V = 0.673096, S(S+F) = 0.445350
+  theta = 0.1963, M = 10: V = 0.453058, S(S+F) = 0.586681
+  theta = 0.3927, M =  1: V = 0.707107, S(S+F) = 0.416496
+  theta = 0.3927, M =  5: V = 0.176777, S(S+F) = 0.677440
+  theta = 0.3927, M = 10: V = 0.031250, S(S+F) = 0.692659
+  theta = 0.6283, M =  1: V = 0.309017, S(S+F) = 0.644611
+  theta = 0.6283, M =  5: V = 0.002818, S(S+F) = 0.693143
+  theta = 0.6283, M = 10: V = 0.000008, S(S+F) = 0.693147
+  [PASS] Wigner's visibility V = cos(2 theta)^M exactly (max error 5.1e-15 over 30 cases)
+  [PASS] the friend's record entropy S(S+F) = h((1+V)/2) -> ln 2 (max error 2.0e-15)
+
+[W3] Duality: interference for Wigner, or a record for the friend
+  pure lab:    V = 0.623490, D = 0.781831, V^2 + D^2 = 1.000000000000
+  pure lab:    V = 0.586824, D = 0.809714, V^2 + D^2 = 1.000000000000
+  pure lab:    V = 0.595361, D = 0.803458, V^2 + D^2 = 1.000000000000
+  thermal lab: V = 0.623490, D = 0.469099, V^2 + D^2 = 0.608793
+  thermal lab: V = 0.586824, D = 0.603113, V^2 + D^2 = 0.708107
+  thermal lab: V = 0.595361, D = 0.320310, V^2 + D^2 = 0.457054
+  [PASS] V^2 + D^2 = 1 for pure lab states (Englert duality, equality)
+  [PASS] V^2 + D^2 < 1 for thermal lab states: a T > 0 lab hides some of the record from both
+
+[W4] Wigner and the friend agree on everything Wigner can measure on S + F
+  M = 2: trace distance 0.3176895520, |a||b|V = 0.3176895520
+  M = 4: trace distance 0.2079305113, |a||b|V = 0.2079305113
+  M = 6: trace distance 0.2047724061, |a||b|V = 0.2047724061
+  [PASS] Wigner's reduced state differs from the friend's Luders mixture by exactly |a||b|V
+
+[W5] To restore full interference, Wigner must control every record carrier
+  M = 8, c = cos(2 theta) = 0.7071
+  K = 0 reversed: V = 0.062500, c^(M-K) = 0.062500
+  K = 1 reversed: V = 0.088388, c^(M-K) = 0.088388
+  K = 2 reversed: V = 0.125000, c^(M-K) = 0.125000
+  K = 3 reversed: V = 0.176777, c^(M-K) = 0.176777
+  K = 4 reversed: V = 0.250000, c^(M-K) = 0.250000
+  K = 5 reversed: V = 0.353553, c^(M-K) = 0.353553
+  K = 6 reversed: V = 0.500000, c^(M-K) = 0.500000
+  K = 7 reversed: V = 0.707107, c^(M-K) = 0.707107
+  K = 8 reversed: V = 1.000000, c^(M-K) = 1.000000
+  [PASS] reversing K of M carriers gives V = c^(M-K) exactly
+  [PASS] reversing all M carriers and the premeasurement restores S exactly (fidelity 1.000000000000)
+
+[W6] A physical friend at T > 0 (print; estimates)
+  body at 310 K, 1.8 m^2: emits 924 W as 8.0e+22 photons/s (mean energy 2.70 kT)
+  if each photon distinguishes the friend's memory states by 1 - c = 1e-20: V after 1 s ~ exp(-8.0e+02)
+  if each photon distinguishes the friend's memory states by 1 - c = 1e-15: V after 1 s ~ exp(-8.0e+07)
+  if each photon distinguishes the friend's memory states by 1 - c = 1e-10: V after 1 s ~ exp(-8.0e+12)
+  after 1 s the photons fill a sphere of radius 3e8 m; Wigner must recapture all of them.
+  Third law (bp12 I1): T > 0 for every physical friend, so the emission never stops.
+
+[W7] Status of Wigner's friend in DT (print)
+  isolated friend    NO RECORD     at P = 0 the friend is correlated, not informed (W1)
+  physical friend    RECORD        the lab writes H(p) at P != 0; V = c^M (W2)
+  the two accounts   AGREE         both Bayes on their own records; differ by |a||b|V (W4)
+  Wigner's test      NEEDS ALL     carriers for full recovery; K of M gives V = c^(M-K) (W5, W6)
+  no-go theorems     PREMISE UNMET for physical friends: 'Wigner interferes the friend's lab'
+                                   and 'the friend holds a complete record' exclude each
+                                   other (duality, W3); photon 'friends' (Proietti 2019)
+                                   are P = 0, so those experiments confirm QM with no record
+  ontic: the record and its chances; epistemic: each agent's state assignment.
+
+All checks passed.

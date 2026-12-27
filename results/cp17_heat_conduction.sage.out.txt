@@ -1,0 +1,50 @@
+======================================================================
+cp17_heat_conduction.sage  (classic problem 17)
+======================================================================
+  [PASS] parent signature (+,-,-,-,-), g44 = -1
+
+[H1] Fourier is acausal
+  [PASS] heat kernel solves dT/dt = D d2T/dx2
+  [PASS] fraction beyond the light cone at t = D/c^2 is erfc(1/2) = 0.4795 > 0
+  [PASS] fraction > 0 at every t > 0 (t = 1e3 D/c^2 gives 9.51e-111)
+  [PASS] CONTROL: Fourier's grad T is nonzero in Tolman equilibrium (heat would flow)
+
+[H2] DT's Tolman rule selects Eckart's driving force
+  [PASS] X = grad T + T a vanishes in Tolman equilibrium
+  [PASS] X = 0 in a uniformly accelerated body (Rindler lapse 1 + a x)
+  [PASS] q = -kappa X gives production kappa X^2/T^2 (>= 0 iff kappa >= 0)
+
+[H3]-[H5] Linear modes of a simple fluid (Eckart frame, c = 1)
+  units c = 1: m = 1, T = 0.1, n = 1, kappa = 0.05, e + p = 1.250
+
+[H3] Eckart: unstable at rest
+  [PASS] k = 0 mode at om = i (e+p)/(kappa T) = 250.0 i: growth
+  [PASS] max growth at rest over k > 0 (2792.0)
+  water: kappa T/((e + p) c^2) = 2.18e-35 s
+  [PASS] water e-folding time 2.2e-35 s (Hiscock-Lindblom: ~1e-34 s)
+
+[H4] Reduction of order (cp5 premise): Landau's form, stable at rest
+  [PASS] dT/T - dp/(e+p) = -(n T/(e+p)) d(mu/T)  (Gibbs-Duhem, exact)
+  [PASS] Tolman unchanged: with hydrostatic grad p = -(e+p) a, -T grad p/(e+p) = T a
+  [PASS] reduced theory: no growing mode at rest (max Im om = 0.0e+00)
+
+[H5] Moving observers: first order fails, relaxation works iff causal
+  [PASS] diffusion: growing root om' = i/(gamma D v^2)
+  [PASS] Cattaneo tau om^2 + i om - D k^2 = 0: root om' = -i/(gamma (tau - D v^2))
+  [PASS] decays for all |v| < 1 iff tau >= D: tau = 1 decays at v = 0.99, tau = 0.5 grows
+  [PASS] front speed: large k gives om/k = +-sqrt(D/tau), <= 1 iff tau >= D
+  reduced (first-order) fluid, max growth at v = 0.1, 0.5, 0.9: 6084.7, 365.4, 54.5
+  [PASS] reduced first-order fluid: growing modes for every moving observer tested
+  fluid with Cattaneo relaxation: front speed = c at tau_c = 0.02985
+  [PASS] tau = 0.9 tau_c (acausal): growing mode for a moving observer (61.20)
+  [PASS] tau = 1.1 tau_c (causal): stable for every observer tested (max Im 0.0e+00)
+  [PASS] larger tau (0.1, 1, 5) also stable at v = 0.99
+  slow heat mode of this fluid: D = 0.02000; its causal threshold is 1.49 D
+  [PASS] the scalar bound tau >= D (0.020) is necessary; the coupled fluid needs about 1.5 times more (0.02985)
+  [PASS] extended entropy: production q^2/(kappa T^2) >= 0 (q^2 term cancels tau q q')
+
+[H6] Numbers
+  water: D = 1.433e-07 m^2/s, tau >= D/c^2 = 1.59e-24 s
+  [PASS] water D = 1.43e-7 m^2/s, tau_min = 1.6e-24 s
+
+All checks passed.

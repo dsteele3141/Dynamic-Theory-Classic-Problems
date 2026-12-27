@@ -1,0 +1,55 @@
+========================================================================
+[U1] Tolman from maximum entropy at fixed conserved energy
+========================================================================
+  [PASS] d/dt is a Killing vector of the static black-string metric (L_xi g = 0)
+  [PASS] its norm is sqrt(g00) = sqrt(f) = dtau/dt of a static observer (x4 factor inert)
+  [PASS] dS_total = 0 (equilibrium) iff T1 sqrt(g00_1) = T2 sqrt(g00_2)
+  [PASS] heat flows toward lower T sqrt(g00), not lower T: dS > 0 for T1 sqrt(f1) = 1/2 < 1, dS < 0 for 3/2 > 1 (samples, f1 = 1/4, f2 = 1)
+  [PASS] Ehrenfest: particle exchange in equilibrium iff mu1 sqrt(f1) = mu2 sqrt(f2)
+
+========================================================================
+[U2] Independent route: heat has weight (hydrostatic equilibrium of a photon gas)
+========================================================================
+  [PASS] hydrostatic equilibrium of radiation = (4/3) a T^3 sqrt(f)^-1 (T sqrt(f))'
+  => T sqrt(g00) = const: T = T_inf/sqrt(g00), the Tolman law, from 'heat has weight'
+  [PASS] 5D div T^M_N = 0 for the Tolman radiation profile on the black-string metric (all 5 comps)
+  [PASS] the same with T_44 = 0 (three-dimensional radiation): all 5 components vanish
+  [PASS] weak field g00 = 1 + 2 Phi: T = T_inf (1 - Phi) to first order (deeper = hotter)
+
+========================================================================
+[U3] One rule with problem 1: T_remote = T_proper x dtau/dt
+========================================================================
+  [PASS] xi = d_t + omega d_ph is Killing (rigid rotation is an equilibrium flow)
+  [PASS] |xi| = sqrt(1 - omega^2 r^2) = phi(v = omega r): the gravitational and motional factors coincide
+  [PASS] rotating body in equilibrium: Planck-Einstein lab temperature T_loc phi = T* is uniform in r
+  [PASS] Ott's lab temperature T_loc/phi = T*/(1 - w^2 r^2) is NOT uniform in r
+  => with DT's cp1 answer a rotating body in equilibrium has one lab temperature: one rule,
+     T_remote = T_proper x dtau/dt, for motion, rotation and gravity.
+
+========================================================================
+[U4] Unruh = Tolman for a Rindler horizon (Euclidean regularity)
+========================================================================
+  [PASS] Rindler black string is flat (Riemann = 0): no gravity, only acceleration
+  [PASS] proper acceleration of the observer at xi is 1/xi
+  [PASS] Euclidean regularity: period 2 pi/alpha, Killing temperature alpha/(2 pi)
+  [PASS] Tolman ([U1]): local temperature = T_eta/sqrt(g00) = (1/xi)/(2 pi) = a/(2 pi): Unruh
+
+========================================================================
+[U5] Black-hole limit and numbers
+========================================================================
+  [PASS] surface gravity kappa = f'(r_H)/2 = 1/(4M)
+  [PASS] near horizon f = (kappa rho)^2 + O(rho^4): the Rindler form with alpha = kappa
+  [PASS] Tolman local T = T_H/sqrt(f) -> T_H far away, and -> 1/(2 pi rho) = Unruh near the horizon
+  Unruh at 1 g: 3.98e-20 K;  Tolman dT/T per metre at Earth's surface: 1.09e-16
+  [PASS] Unruh at 1 g ~ 4e-20 K; Tolman gradient ~ 1.1e-16 per metre (both tiny)
+
+========================================================================
+[U6] DT: per ell of mass axis, inside u4 = 0
+========================================================================
+  [PASS] static metric: all Gamma with an x4 index vanish (x4 inert, K_ab = 0)
+  [PASS] rotating metric: all Gamma with an x4 index vanish (x4 inert, K_ab = 0)
+  [PASS] Rindler metric: all Gamma with an x4 index vanish (x4 inert, K_ab = 0)
+  => DT recovers Tolman-Ehrenfest and Unruh unchanged, per ell of mass axis. Relaxing
+     u4 = 0 needs x4-dependent geometry, excluded at horizons (bh_gregory_laflamme).
+
+ALL [U] PASS: cp2_tolman_unruh
