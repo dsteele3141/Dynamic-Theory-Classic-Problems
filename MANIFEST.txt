@@ -13,7 +13,7 @@ code/lean/CP27_MeasurementProblem.lean          -  compiled  9bab2b9721a3c8fa69c
 code/lean/CP28_LaplaceDemon.lean                -  compiled  02cb44245fb3b72c93b39ba3952021e35042af02fc963d56cb4c9fef2da63787
 code/lean/CP29_WignerFriend.lean                -  compiled  836967bb428971eb12ef51706e583cdfe87bfb1fc4df4e685c7b474158eab104
 code/lean/CP2_TolmanUnruh.lean                  -  compiled  9517c6943bead46391fc11d6fbdac647a3851b7d7c75b9c73f43ba8953e7a5cf
-code/lean/CP30_SchrodingerCat.lean              -  compiled  30346e3e2c646ecf2065cd7c605268a29691c51c1f1cd6969dbabaeb9ac05a17
+code/lean/CP30_SchrodingerCat.lean              -  compiled  a463f25c7590dfbcba3b3c8730fd31f2839382b01c8042d0870e1384ec6e25a6
 code/lean/CP31_QuantumZeno.lean                 -  compiled  ceb43bf966f879c966c8261dae8d83a7d1a844a238bdb4faa568992f49b4f8a5
 code/lean/CP3_ArrowOfTime.lean                  -  compiled  94441ae6ccbf74bf38313819b8b768e3649d131e167a031f9989c0c6ad16e5fd
 code/lean/CP4_EquivalencePrinciple.lean         -  compiled  9e893d4549a18a02065b21dc6ea3b5aaf1704e4e238e6b364b377c29a01ea053
@@ -35,7 +35,7 @@ code/sage/cp27_measurement_problem.sage         8  passed    5c95461d949b8bcb239
 code/sage/cp28_laplace_demon.sage               6  passed    8c1b91a6a2400545497b6fa956fe61e3e37f016cb87c7342292c84c649ca3a38
 code/sage/cp29_wigner_friend.sage               9  passed    50dca322eceed686493fb5ac2235ec609ad5c17b47e772b9275946d24ffb5a65
 code/sage/cp2_tolman_unruh.sage                24  passed    da156f847517fa13daac33ab95b053a114af3e721abd16ed70ff100a00b68e29
-code/sage/cp30_schrodinger_cat.sage             6  passed    32aeb2f54d0efe32ea89b402c8961ea745ea5952cd5364bcbf0997f995a261fa
+code/sage/cp30_schrodinger_cat.sage             6  passed    53b622973b6b31223fa2ea45a73d792646b18965f486f6bd194821d1127f7d20
 code/sage/cp31_quantum_zeno.sage               10  passed    c8628e16b4a68f647e429cf44fa76f83416082c1bb05fd28e014fb7aa88c02aa
 code/sage/cp3_arrow_of_time.sage               22  passed    d0422b79a30da0bb99907585f37d5cbcfc633c4a313c5c5701e5eb0392d1abcb
 code/sage/cp4_equivalence_principle.sage       11  passed    950e495c1fe79dbd495d73c42bf1ee214b9b567df97ecfeed6c37b0b197e92f7

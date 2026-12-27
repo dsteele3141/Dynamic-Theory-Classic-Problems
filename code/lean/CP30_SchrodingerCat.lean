@@ -8,7 +8,7 @@
   Results:
     [C1] undecayed_vanishes (γ > 0 ⇒ e^(−γt) → 0: the excited branch empties into the
          radiation, which carries the record).
-    [C2] every_collision_records (u > 0 ⇒ 0 < 1 − sin u / u: each scattering removes some
+    [C2] every_collision_records (u > 0 ⇒ 0 < 1 − (sin u / u)²: each scattering removes some
          coherence) and collisions_accumulate (0 ≤ f < 1 ⇒ f^n → 0).
   Not in Lean: the Wigner–Weisskopf spectrum, the symbolic integrals (Sage).
 -/
@@ -30,9 +30,10 @@ theorem undecayed_vanishes (γ : ℝ) (hγ : 0 < γ) :
 /-! ## [C2] Every collision removes some coherence, and collisions accumulate -/
 
 theorem every_collision_records (u : ℝ) (hu : 0 < u) :
-    0 < 1 - Real.sin u / u := by
-  have hs : Real.sin u < u := Real.sin_lt hu
-  have : Real.sin u / u < 1 := (div_lt_one hu).mpr hs
+    0 < 1 - (Real.sin u / u) ^ 2 := by
+  have hs : Real.sin u ^ 2 < u ^ 2 := Real.sin_sq_lt_sq hu.ne'
+  have : (Real.sin u / u) ^ 2 < 1 := by
+    rw [div_pow]; exact (div_lt_one (by positivity)).mpr hs
   linarith
 
 theorem collisions_accumulate (f : ℝ) (h0 : 0 ≤ f) (h1 : f < 1) :

@@ -6,7 +6,10 @@ Supplementary Materials are checked in the SageMath scripts here, and many mathe
 are proved in Lean 4. The table at the end of the Supplementary Materials maps each tag, such as
 `[H1]` or `[P4]`, to the files here.
 
-**Status:** release `v1`.
+**Status:** release `v2`. It corrects `cp30` (Schrodinger's cat): in an elastic collision the momentum
+transferred is the difference of the incoming and outgoing momenta, so one collision multiplies the
+coherence by (sin u/u)^2 instead of sin u/u, and the mean square momentum is that of particles that strike
+the surface. The times quoted in the paper use the short-wave limit and do not change.
 
 ## Contents
 

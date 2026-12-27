@@ -2,8 +2,7 @@
 # cp30_schrodinger_cat - Classic problem 30: Schrodinger's cat
 #
 # Source (primary): DT-Bayesian-plus bp12 (third law: T > 0), bp13 (decoherence, records,
-#   fluctuation-dissipation rate), bp15 (pointer = position; per-scattering factor
-#   1 - sin(k dx)/(k dx)); cp27 (system -> pointer -> environment -> knower), cp29.
+#   fluctuation-dissipation rate), bp15 (pointer = position; decoherence by scattering); cp27 (system -> pointer -> environment -> knower), cp29.
 # Context (standard): Schrodinger, Naturwissenschaften 23, 807 (1935); Weisskopf & Wigner,
 #   Z. Phys. 63, 54 (1930) (exponential decay from a continuum); Joos & Zeh, Z. Phys. B 59, 223
 #   (1985) (scattering decoherence); Tegmark, Found. Phys. Lett. 6, 571 (1993); Schlosshauer,
@@ -22,9 +21,11 @@
 #        continuum decays as exp(-gamma t) (Fermi rate 2 pi g^2 / delta), and the atom's
 #        entropy equals the radiation's, h(P_e): "decayed or not" is held by the emitted
 #        quantum, never by the atom alone.
-#   [C2] Scattering decoherence (symbolic): per event 1 - sin(u)/u = u^2/6 - u^4/120 + ...
-#        (long wavelength) and -> 1 (short wavelength: every collision is a full record);
-#        Maxwell-Boltzmann <p^2> = 3 m k T gives the rate Gamma m k T dx^2 / (2 hbar^2).
+#   [C2] Scattering decoherence (symbolic): an elastic event with random directions before and
+#        after transfers k_in - k_out, so the coherence factor is (sin(u)/u)^2, u = k dx; the loss
+#        is u^2/3 - 2 u^4/45 + ... (long wavelength) and -> 1 (short wavelength: every collision is
+#        a full record); particles that strike a surface have <p^2> = 4 m k T, so the
+#        long-wavelength rate is 4 Gamma m k T dx^2 / (3 hbar^2).
 #   [C3] The cat's own glow (symbolic): Planck integrals 2 zeta(3) and pi^4/15, mean photon
 #        energy pi^4/(30 zeta(3)) k T = 2.70 k T. Third law: T > 0, so it radiates inside any box.
 #   [C4] Time scales (print): air ~3e-27 s, own emission ~2e-22 s, versus seconds for the
@@ -85,23 +86,27 @@ print("  atom + radiation stay pure, so the radiation holds the same entropy h(P
 print("  'decayed or not' is carried by the emitted quantum, and is a record once it escapes or is absorbed")
 
 print("\n[C2] Scattering decoherence of a displaced body (symbolic)")
-u = var('u')
-ser = (1 - sin(u) / u).series(u, 6).truncate()
-ok("long wavelength: 1 - sin(u)/u = %s + O(u^6)" % ser, bool((ser - (u ** 2 / 6 - u ** 4 / 120)).expand() == 0))
-lim = limit(1 - sin(u) / u, u=oo)
-ok("short wavelength: 1 - sin(u)/u -> %s, every collision is a full record" % lim, lim == 1)
+u, cz = var('u cz')
+assume(u > 0)
+one = integrate(cos(u * cz), cz, -1, 1) / 2          # mean of exp(i k.dx) over a random direction
+fac = one * one                                      # incoming and outgoing directions independent
+ser = (1 - fac).series(u, 6).truncate()
+ok("elastic scattering, random directions: loss 1 - (sin(u)/u)^2 = %s + O(u^6)" % ser,
+   bool((one - sin(u) / u).simplify_full() == 0) and bool((ser - (u ** 2 / 3 - 2 * u ** 4 / 45)).expand() == 0))
+lim = limit(1 - fac, u=oo)
+ok("short wavelength: 1 - (sin(u)/u)^2 -> %s, every collision is a full record" % lim, lim == 1)
 p, m, kB, T, hb, Gam, dx = var('p m k_B T hbar Gamma dx')
 assume(m > 0); assume(kB > 0); assume(T > 0); assume(hb > 0)
 fMB = (2 * pi * m * kB * T) ** (-QQ(3) / 2) * exp(-p ** 2 / (2 * m * kB * T))
 norm = integrate(4 * pi * p ** 2 * fMB, p, 0, oo)
-p2 = integrate(4 * pi * p ** 4 * fMB, p, 0, oo)
+p2 = integrate(p ** 5 * fMB, p, 0, oo) / integrate(p ** 3 * fMB, p, 0, oo)   # weighted by the flux, ~ p
 norm = norm.canonicalize_radical().simplify_full()
 p2 = p2.canonicalize_radical().simplify_full()
-ok("Maxwell-Boltzmann: normalised (%s) and <p^2> = %s" % (norm, p2),
-   bool((norm - 1).simplify_full() == 0) and bool((p2 - 3 * m * kB * T).simplify_full() == 0))
-rate = Gam * (p2 / hb ** 2) * dx ** 2 / 6
-ok("long-wavelength decoherence rate Gamma <k^2> dx^2 / 6 = Gamma m k_B T dx^2 / (2 hbar^2)",
-   bool((rate - Gam * m * kB * T * dx ** 2 / (2 * hb ** 2)).simplify_full() == 0))
+ok("Maxwell-Boltzmann: normalised (%s) and, for particles that strike a surface, <p^2> = %s" % (norm, p2),
+   bool((norm - 1).simplify_full() == 0) and bool((p2 - 4 * m * kB * T).simplify_full() == 0))
+rate = Gam * (p2 / hb ** 2) * dx ** 2 / 3
+ok("long-wavelength decoherence rate Gamma <k^2> dx^2 / 3 = 4 Gamma m k_B T dx^2 / (3 hbar^2)",
+   bool((rate - 4 * Gam * m * kB * T * dx ** 2 / (3 * hb ** 2)).simplify_full() == 0))
 forget()
 
 print("\n[C3] The cat's own thermal glow (symbolic Planck integrals)")
