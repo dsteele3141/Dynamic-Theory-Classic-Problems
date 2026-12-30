@@ -1,7 +1,7 @@
 # Dynamic-Theory-Classic-Problems
 
-Code for the paper **"Classic problems of physics in Dynamic Theory"** (D. Steele; preprint to be
-posted on Preprints.org, DOI to follow). The main steps of each result in the paper and its
+Code for the paper **"Classic problems of physics in Dynamic Theory"** (D. Steele; Preprints.org, 2026,
+doi:[10.20944/preprints202612.3386.v1](https://doi.org/10.20944/preprints202612.3386.v1)). The main steps of each result in the paper and its
 Supplementary Materials are checked in the SageMath scripts here, and many mathematical statements
 are proved in Lean 4. The table at the end of the Supplementary Materials maps each tag, such as
 `[H1]` or `[P4]`, to the files here.
@@ -11,6 +11,11 @@ every result is that of `v2`. Release `v2` corrected `cp30` (Schrodinger's cat):
 transferred is the difference of the incoming and outgoing momenta, so one collision multiplies the
 coherence by (sin u/u)^2 instead of sin u/u, and the mean square momentum is that of particles that strike
 the surface. The times quoted in the paper use the short-wave limit and do not change.
+
+**Web pages** (`webpages/`, served at
+<https://dsteele3141.github.io/Dynamic-Theory-Classic-Problems/webpages/>): the paper and the Supplementary Materials as web
+pages, with links to the code; a code map; and an Explainer that ties each step of the paper to the
+Supplementary Materials and the code, at three reading levels. Generated; text CC BY 4.0.
 
 ## Contents
 
